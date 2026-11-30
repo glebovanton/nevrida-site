@@ -1,3 +1,8 @@
+type SocialLink = {
+  label: string;
+  href: string | null;
+};
+
 /** Project contact data transcribed from Figma. Verify owner-provided contact details before going live. */
 export const site = {
   name: "Nevrida",
@@ -11,5 +16,5 @@ export const site = {
     { label: "YouTube", href: "https://www.youtube.com/nevridaland" },
     { label: "TikTok", href: "https://www.tiktok.com/@nevrida?_r=1&_t=ZS-9BqMDQOMha0" },
     { label: "VK", href: "https://vk.com/nevrida" },
-  ],
+  ] as readonly SocialLink[],
 } as const;
