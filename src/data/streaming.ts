@@ -19,7 +19,7 @@ type SongRelease = Pick<Song, "releaseLinks" | "additionalLinks">;
 
 export const release = {
   albumHref: "", // Replace with the official whole-album or multi-platform smart link.
-  bookHref: "https://oz.by/", // Replace with the book product URL when available.
+  bookHref: "https://oz.by/books/more101507109.html?srsltid=AY6E962vtUGyEDLimYUxMDBjuNruSuiKUqCFF8XaFIfJtTso2Dp3z3kc", // Replace with the book product URL when available.
   songs: {
     intro: { releaseLinks: {} },
     "zabiary-miane": { releaseLinks: {} },
