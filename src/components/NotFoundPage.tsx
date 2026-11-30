@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import { defaultLocale, isLocale, pathFor, type Locale } from "@/data/i18n";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -28,14 +28,8 @@ export function NotFoundPage() {
   }, []);
 
   const t = copy[locale];
-  const closeMenuForContacts = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target instanceof Element && event.target.closest('a[href="#contacts"]')) {
-      const menu = event.currentTarget.querySelector<HTMLDetailsElement>(".mobile-nav[open]");
-      if (menu) menu.open = false;
-    }
-  };
   return (
-    <div className={styles.page} onClick={closeMenuForContacts}>
+    <div className={styles.page}>
       <div className={styles.canvas}>
         <SiteHeader locale={locale} figmaAssets />
         <main id="main" className={styles.main}>

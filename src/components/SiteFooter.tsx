@@ -1,4 +1,5 @@
 import { Brand } from "./Brand";
+import { ArrowUpRight } from "./ArrowUpRight";
 import { messages, type Locale } from "@/data/i18n";
 import { site } from "@/data/site";
 
@@ -16,8 +17,8 @@ export function SiteFooter({ locale, figmaAssets = false }: { locale: Locale; fi
         <div className="site-footer__social">
           <p className="site-footer__heading">{t.socials}</p>
           {site.social.map(social => social.href ? (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">{social.label} <span aria-hidden="true">↗</span></a>
-          ) : <span key={social.label} className="site-footer__pending">{social.label} ↗</span>)}
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">{social.label} <ArrowUpRight /></a>
+          ) : <span key={social.label} className="site-footer__pending">{social.label}</span>)}
         </div>
       </div>
       <div className="site-footer__bottom">{t.copyright}</div>

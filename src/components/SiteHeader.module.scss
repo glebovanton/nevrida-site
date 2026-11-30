@@ -1,0 +1,101 @@
+/* One shared navigation implementation. Page styles only control the outer
+   header's placement and brand size; they never override the disclosures. */
+.header {
+  --nav-size: clamp(16px, 1.294vw, 18.633px);
+  --nav-gap: clamp(20px, 2.5vw, 36px);
+  overflow: visible;
+}
+.desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+  align-self: flex-start;
+  margin-top: 12px;
+  min-width: 0;
+  font: 400 var(--nav-size)/1.12 var(--font-menu);
+}
+.desktopNav { display: flex; align-items: center; gap: var(--nav-gap); white-space: nowrap; }
+.desktopNav a:hover, .desktopNav a[aria-current="page"], .panel > a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.desktopNav a[aria-current="page"] { font-weight: 700; }
+.language { position: relative; flex: none; }
+.language > summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.language > summary::-webkit-details-marker, .toggle::-webkit-details-marker { display: none; }
+.language > summary::marker, .toggle::marker { content: ""; }
+.language[open] > summary svg { transform: rotate(180deg); }
+.options {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: -4px;
+  min-width: 59px;
+  display: grid;
+  background: #636363;
+  color: #fff;
+  padding: 1px 0;
+  z-index: 4;
+}
+.options a { display: block; padding: 4px 14px; line-height: 19px; }
+.options a:hover, .options a:focus-visible { background: #454545; }
+.language:not([open]) > .options { display: none; }
+.mobile { display: none; }
+.toggle { list-style: none; cursor: pointer; }
+.toggle svg:last-child, .mobile[open] .toggle svg:first-child { display: none; }
+.mobile[open] .toggle svg:last-child { display: block; }
+.panel { display: none; }
+.mobile[open] > .panel { display: flex; }
+
+@media (max-width: 899px) {
+  .desktop { display: none; }
+  .mobile { display: block; position: relative; margin-left: auto; flex: 0 0 auto; align-self: flex-start; }
+  .toggle {
+    display: grid;
+    place-items: center end;
+    width: 44px;
+    height: 44px;
+    margin-top: -7px;
+    color: #fff;
+    user-select: none;
+  }
+  .panel {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 3;
+    width: min(320px, calc(100vw - 40px));
+    max-height: min(70vh, 30rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    padding: 20px;
+    background: #101010;
+    border: 1px solid #ffffff24;
+    box-shadow: 0 12px 32px #000b;
+  }
+  .panel > a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-height: 44px;
+    font: 400 clamp(22px, 6vw, 27px)/1.2 var(--font-menu);
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  .number { color: #a19f9c; flex: none; font: 400 12px/1.2 var(--font-text); }
+  .languageMobile { align-self: stretch; margin-top: 2px; font: 400 18px/1.2 var(--font-menu); }
+  .languageMobile > summary { min-height: 44px; width: fit-content; }
+  .languageMobile .options { position: static; background: #242424; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .languageMobile .options a { padding: 12px; text-align: center; }
+  .copyright { border-top: 1px solid #ffffff35; padding-top: 12px; color: #a19f9c; font: 400 12px/1.3 var(--font-text); }
+}

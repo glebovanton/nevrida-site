@@ -53,17 +53,6 @@
   align-items: flex-start;
 }
 .song-figma .site-header .brand { width: 4.35cqw; height: 2.89cqw; }
-.song-figma .site-header__right { margin-top: .82cqw; }
-.song-figma .desktop-nav { gap: 2.3cqw; }
-.song-figma .desktop-nav a { font: 400 1.294cqw/1.1 var(--font-menu); }
-.song-figma .lang-switcher--desktop {
-  position: absolute;
-  left: 8.1%;
-  top: 3.12cqw;
-  opacity: .78;
-}
-.song-figma .lang-switcher--desktop > summary { font-size: 1.03cqw; }
-.song-figma .mobile-nav { display: none; }
 
 .song-figma__main {
   position: relative;
@@ -383,28 +372,6 @@
     align-items: flex-start;
   }
   .song-figma .site-header .brand { width: 14.166667cqw; height: 9.444444cqw; }
-  .song-figma .site-header__right { display: none; }
-  .song-figma .mobile-nav { display: block; position: static; }
-  .song-figma .mobile-nav__toggle {
-    position: absolute;
-    top: 7.777778cqw;
-    right: 5.555556cqw;
-    width: 10.833333cqw;
-    height: 7.222222cqw;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .song-figma .mobile-nav__toggle span { width: 100%; height: .555556cqw; }
-  .song-figma .mobile-nav__panel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 28;
-    min-height: 95cqw;
-  }
   .song-figma__main { padding: 0 0 18.611111cqw; }
   .song-figma:has(.lyrics[open]) .song-figma__main { padding-bottom: 18.611111cqw; }
   .song-figma__frame { width: 88.888889%; padding-bottom: 21.388889cqw; }

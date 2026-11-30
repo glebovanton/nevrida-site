@@ -43,7 +43,7 @@ export const pages = {
       title: "О группе Nevrida",
       paragraphs: [
         "Nevrida (Неврида) — белорусская группа, творчество которой погружает слушателей в атмосферу безумного драйва и аутентичности. Название отсылает к мифической стране невров, существовавшей на территории современной Беларуси во времена Геродота.",
-        "Музыка группы — уникальный синтез альтернативного рока, этнических духовых инструментов из разных уголков мира, современной электроники и сочетания чистого и народного вокала…",
+        "Музыка группы – уникальны синтез альтернативного рока, этнических духовых из разных уголков мира, современной электроники и комбинации чистого и народного вокалов…",
       ],
       streams: "Слушайте Nevrida",
       storiesLink: "Сказки Невриды",
@@ -67,8 +67,8 @@ export const pages = {
     band: {
       title: "About Nevrida",
       paragraphs: [
-        "Nevrida is a Belarusian band whose music immerses listeners in a world of raw energy and authentic sound. The name refers to the mythical land of the Neuri, associated with the territory of present-day Belarus in the time of Herodotus.",
-        "The band's music is a distinctive blend of alternative rock, ethnic wind instruments from around the world, contemporary electronic sounds, and a mix of clear and traditional folk vocals…",
+        "Nevrida is a Belarusian band whose work immerses listeners in an atmosphere of wild energy and authenticity. The name refers to the mythical land of the Neuri, which existed on the territory of present-day Belarus in the time of Herodotus.",
+        "The band's music is a unique blend of alternative rock, ethnic wind instruments from around the world, modern electronics, and a combination of clean and folk vocals…",
       ],
       streams: "Listen to Nevrida",
       storiesLink: "Tales of Nevrida",
