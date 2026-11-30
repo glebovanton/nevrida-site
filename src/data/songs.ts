@@ -1,4 +1,5 @@
 import { lyrics } from "./lyrics";
+import { release } from "./streaming";
 
 export const platforms = [
   "yandexMusic",
@@ -23,7 +24,7 @@ export type Song = {
 };
 
 // Единственный источник данных для маршрутов, релизов, списка на главной и sitemap.
-// При появлении ссылок достаточно заполнить releaseLinks нужной песни.
+// Release URLs are maintained in streaming.ts; keep QR slugs here.
 export const songs: readonly Song[] = [
   {
     slug: "intro",
@@ -31,7 +32,7 @@ export const songs: readonly Song[] = [
     title: "Спевы маёй зямлі",
     displayTitle: "Спевы маёй зямлі",
     metaDescription: "Спевы маёй зямлі — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["intro"],
     lyrics: lyrics.intro,
   },
   {
@@ -40,7 +41,7 @@ export const songs: readonly Song[] = [
     title: "Забяры мяне",
     displayTitle: "Забяры мяне",
     metaDescription: "Забяры мяне — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["zabiary-miane"],
     lyrics: lyrics["zabiary-miane"],
   },
   {
@@ -49,7 +50,7 @@ export const songs: readonly Song[] = [
     title: "Таверна для сяброў",
     displayTitle: "Таверна для сяброў",
     metaDescription: "Таверна для сяброў — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["taverna-dlya-syabrou"],
     lyrics: lyrics["taverna-dlya-syabrou"],
   },
   {
@@ -58,7 +59,7 @@ export const songs: readonly Song[] = [
     title: "Калыханка",
     displayTitle: "Калыханка",
     metaDescription: "Калыханка — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["kalyhanka"],
     lyrics: lyrics.kalyhanka,
   },
   {
@@ -67,7 +68,7 @@ export const songs: readonly Song[] = [
     title: "Цябе мала",
     displayTitle: "Цябе мала (Тры браты, кароль, паненка, цмок і ўсё такое...)",
     metaDescription: "Цябе мала — тэкст песні «Тры браты, кароль, паненка, цмок і ўсё такое» і музычныя спасылкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["tsyabe-mala"],
     lyrics: lyrics["tsyabe-mala"],
   },
   {
@@ -76,7 +77,7 @@ export const songs: readonly Song[] = [
     title: "Воўчая кроў",
     displayTitle: "Воўчая кроў",
     metaDescription: "Воўчая кроў — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["vouchaya-krou"],
     lyrics: lyrics["vouchaya-krou"],
   },
   {
@@ -85,7 +86,7 @@ export const songs: readonly Song[] = [
     title: "Жахі",
     displayTitle: "Жахі",
     metaDescription: "Жахі — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["zhahi"],
     lyrics: lyrics.zhahi,
   },
   {
@@ -94,7 +95,7 @@ export const songs: readonly Song[] = [
     title: "Ты — гэта я",
     displayTitle: "Ты — гэта я",
     metaDescription: "Ты — гэта я — тэкст песні і спасылкі на музычныя пляцоўкі Nevrida.",
-    releaseLinks: {},
+    ...release.songs["ty-geta-ya"],
     lyrics: lyrics["ty-geta-ya"],
   },
 ];
