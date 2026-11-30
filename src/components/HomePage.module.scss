@@ -2,16 +2,27 @@
    All copy, CTA links and the platform grid participate in normal flow. */
 $mobile: 899px;
 
+/* Install the licensed Cyrillic Denistina font at public/fonts/denistina.ttf.
+   If loading fails, keep the Figma-derived BE/RU artwork; EN uses Caveat. */
+@font-face {
+  font-family: "Nevrida Denistina";
+  src: url("/fonts/denistina.woff2") format("woff2"),
+  url("/fonts/denistina.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .page { background: #000; color: #fff; min-height: 100svh; }
 .canvas {
   width: 100%; max-width: 1440px; margin-inline: auto;
   position: relative; container-type: inline-size; isolation: isolate;
-  --muted-link: #b1b1b1;
-  --body-size: clamp(16px, 1.31944cqw, 19px);
-  --heading-size: clamp(26px, 2.22222cqw, 32px);
+  --muted-link: #858585;
+  --body-size: clamp(15px, 1.31944cqw, 19px);
+  --heading-size: clamp(22px, 2.22222cqw, 32px);
   background: #000 url('/figma/home-v2/background-bottom-desktop.webp') center bottom / 100% auto no-repeat;
 }
-.main { min-width: 0; }
+.main { min-width: 0; overflow: clip; }
 .intro { position: relative; background: #000 url('/figma/home-v2/background-top-desktop.webp') center top / 100% auto no-repeat; }
 .hero { position: relative; aspect-ratio: 1440 / 739; }
 .canvas > :global(.site-header) {
@@ -23,34 +34,55 @@ $mobile: 899px;
 .logo img, .photos img, .bookImage img { display: block; width: 100%; height: auto; }
 .logo { left: 3.3333%; top: 19.7564%; width: 50.4167%; aspect-ratio: 726/431; }
 .photos { left: 55.1389%; top: 14.88498%; width: 40.90278%; aspect-ratio: 589/622; }
-.genre {
-  position: absolute; z-index: 1; left: 34.65278%; top: 67.79432%; width: 25.743%;
-  margin: 0; text-align: center; color: #ff3300;
-  font: italic 400 clamp(24px, 3.5cqw, 51px)/.95 "Caveat", "Segoe Script", "Brush Script MT", var(--font-menu);
-  transform: rotate(-8deg); text-wrap: balance;
+/* Each Denistina word has its own Figma text box. These are decorative layers,
+   not absolute positioning of the reading content. Locale-specific positions
+   are declared once below and scale with the canvas. */
+.genre, .sloganHand {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  font-family: "Nevrida Denistina", "Caveat", "Segoe Script", cursive;
+  font-weight: 400; font-style: normal;
+}
+.genre { color: #ff3300; font-size: 6.50559cqw; }
+.sloganHand { font-size: 9.15539cqw; }
+.handWords { display: block; position: absolute; inset: 0; }
+.handFirst, .handSecond { display: block; position: absolute; white-space: nowrap; }
+.genre .handFirst, .genre .handSecond { line-height: 1.3359; text-align: left; }
+.genre .handFirst { left: var(--genre-first-x); top: var(--genre-first-y); }
+.genre .handSecond { left: var(--genre-second-x); top: var(--genre-second-y); }
+.sloganHand .handFirst, .sloganHand .handSecond {
+  text-align: center; transform: rotate(-13.42147deg); line-height: 1;
+}
+.sloganHand .handFirst { left: var(--slogan-first-x); top: var(--slogan-first-y); width: var(--slogan-first-w); }
+.sloganHand .handSecond { left: var(--slogan-second-x); top: var(--slogan-second-y); width: var(--slogan-second-w); }
+.handFallback { display: block; position: absolute; height: auto; }
+.handFallback img { display: block; width: 100%; height: auto; }
+.genre .handFallback { left: var(--genre-art-x); top: var(--genre-art-y); width: var(--genre-art-w); }
+.sloganHand .handFallback { left: var(--slogan-art-x); top: var(--slogan-art-y); width: var(--slogan-art-w); }
+[data-art-fallback="true"]:not([data-font-ready="true"]) .handWords { opacity: 0; }
+[data-font-ready="true"] .handFallback { display: none; }
+.sloganStroke {
+  position: absolute; display: block; z-index: 2; pointer-events: none;
+  left: var(--stroke-x); top: var(--stroke-y); width: 28.58166cqw; height: auto;
 }
 .about {
-  display: grid; grid-template-columns: minmax(0, 633fr) minmax(0, 572fr); gap: 5.90278cqw;
+  display: grid; grid-template-columns: minmax(0, 43.95833cqw) minmax(0, 1fr); gap: 5.90278cqw;
   min-height: 29.02778cqw; padding: 0 5.20833cqw 6.11111cqw; align-items: start;
 }
-.slogan { position: relative; min-width: 0; min-height: 17.15278cqw; margin: 0; color: #fff; font-weight: 400; }
+.page[data-locale="be"] .about { padding-right: 4.09722cqw; }
+.slogan { position: relative; min-width: 0; min-height: 18cqw; margin: 0; color: #fff; font-weight: 400; }
 .sloganMain { display: block; font: 400 6.48579cqw/.835979 var(--font-menu); letter-spacing: 0; }
-.sloganHand {
-  position: absolute; left: 35.1%; top: 6.25cqw; width: 64.9%; min-height: 10.1cqw;
-  display: grid; place-items: center; text-align: center;
-  padding: .6cqw 1.2cqw; isolation: isolate;
-  font: italic 400 clamp(24px, 4.7cqw, 68px)/.9 "Caveat", "Segoe Script", "Brush Script MT", var(--font-menu);
-  transform: rotate(-10deg); text-wrap: balance;
-}
-.sloganHand svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
 .aboutCopy { padding-top: 7.63889cqw; min-width: 0; font: 400 var(--body-size)/1.21023 var(--font-text); overflow-wrap: break-word; }
-.aboutCopy p { margin: 0; }
+.bio { min-height: 12.77778cqw; }
+.bio p { margin: 0; }
+.mobileBioBreak { display: none; }
+.page[data-locale="be"] .bio p { display: inline; }
 .textLink, .bookLink, .bookSummary a { text-decoration: underline; text-underline-offset: .15em; }
-.textLink { display: inline-block; margin-top: 1.875cqw; font-size: clamp(15px, 1.18056cqw, 17px); color: var(--muted-link); }
+.textLink { display: inline-block; margin-top: 1.04167cqw; font-size: clamp(15px, 1.18056cqw, 17px); color: var(--muted-link); }
 .textLink:hover, .bookSummary a:hover, .bookLink:hover { color: #fff; }
 .lower { position: relative; min-width: 0; }
 .book { margin-inline: 2.77778cqw 3.05556cqw; }
 .bookVisual { position: relative; }
+.bookArtworkLink { display: block; }
 .bookImage { display: block; aspect-ratio: 1356 / 637; overflow: hidden; }
 .bookImage img { height: 100%; object-fit: cover; }
 .bookLink {
@@ -61,23 +93,25 @@ $mobile: 899px;
 .mobileLabel { display: none; }
 .bookSummary {
   width: min(100%, 46.94444cqw); margin: 2.43056cqw auto 0; text-align: center;
-  font: 400 var(--body-size)/1.21023 var(--font-text); color: #a7a7a7;
+  font: 400 var(--body-size)/1.21023 var(--font-text); color: #9c9c9c; white-space: pre-line;
+  position: relative; left: .13889cqw;
 }
-.platforms { padding: 6.45cqw 2.15278cqw 0; }
-.platforms h2 { margin: 0 0 4.93056cqw; font: 700 var(--heading-size)/1.12 var(--font-menu); }
+.page[data-locale="be"] .bookSummary { width: min(100%, 38.33333cqw); }
+.platforms { padding: 6.18056cqw 2.15278cqw 0; }
+.platforms h2 { margin: 0 0 5.59028cqw; font: 700 var(--heading-size)/1.12 var(--font-menu); }
 .platformGrid {
-  list-style: none; padding: 0; margin: 0 auto; max-width: 84.72222cqw;
+  list-style: none; padding: 0; margin: 0 auto; max-width: 84.16667cqw; position: relative; left: -.13889cqw;
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0;
 }
 .platformGrid li { min-width: 0; }
 .platform {
   display: flex; flex-direction: column; align-items: center; gap: 1.18056cqw; height: 100%;
   padding-inline: .25em; text-align: center;
-  font: 500 clamp(15px, 1.52778cqw, 22px)/1.13 var(--font-text);
+  font: 500 clamp(15px, 1.49448cqw, 21.52px)/1.152 var(--font-text);
   overflow-wrap: anywhere;
 }
 .platformIcon {
-  position: relative; display: block; width: clamp(60px, 6.5cqw, 94px); aspect-ratio: 1;
+  position: relative; display: block; width: 6.50278cqw; aspect-ratio: 1;
   overflow: hidden; flex: none;
 }
 .platformIcon img { position: absolute; max-width: none; top: 0; left: calc(-1 * var(--art-offset)); width: var(--art-width); height: auto; display: block; }
@@ -85,7 +119,7 @@ $mobile: 899px;
 .platform:hover > span:last-child { text-decoration: underline; }
 /* Reuse the site's footer, with only homepage spacing calibrated to the design. */
 .canvas > :global(.site-footer) {
-  margin-top: 10.20833cqw; padding: 0 2.77778cqw 2.77778cqw; min-height: 0;
+  margin-top: 10.22222cqw; padding: 0 2.77778cqw 2.59722cqw; min-height: 0;
   background: transparent;
 }
 .canvas > :global(.site-footer)::before { display: none; }
@@ -98,7 +132,7 @@ $mobile: 899px;
   min-width: 0; margin-top: 3.33333cqw; font: 600 var(--body-size)/1.42 var(--font-text); overflow-wrap: anywhere;
 }
 .canvas :global(.site-footer__heading) { font-weight: 400; margin: 0; color: #a7a7a7; }
-.canvas :global(.site-footer__bottom) { padding-top: .83333cqw; font: 400 var(--body-size)/1.2 var(--font-text); color: #a7a7a7; max-width: none; border-top-color: #858585; }
+.canvas :global(.site-footer__bottom) { padding: .83333cqw 0 0; font: 400 var(--body-size)/1.2 var(--font-text); color: #a7a7a7; max-width: none; border-top-color: #858585; }
 
 @media (max-width: $mobile) {
   .canvas {
@@ -108,40 +142,151 @@ $mobile: 899px;
     background-image: url('/figma/home-v2/background-bottom-mobile.webp');
   }
   .intro { background-image: url('/figma/home-v2/background-top-mobile.webp'); }
-  .hero { aspect-ratio: 360 / 660; }
+  .hero { aspect-ratio: 360 / 659.7; }
   .canvas > :global(.site-header) { padding: 7.22222cqw 5.55556cqw 0; }
   .canvas > :global(.site-header) :global(.brand) { width: 14.16667cqw; height: 9.44444cqw; max-width: 63px; max-height: 42px; }
   .logo { left: 5.55556%; top: 9.84848%; width: 88.88889%; aspect-ratio: 320/189; }
   .photos { left: 3.05556%; top: 47.12121%; width: 93.88889%; aspect-ratio: 338/356; }
-  .genre { left: 32.5%; top: 39.09091%; width: 62.5%; font-size: clamp(25px, 8.3cqw, 50px); }
-  .about { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; padding: 0 8.61111cqw 9.16667cqw 10.27778cqw; }
-  .slogan { min-height: 35cqw; margin-bottom: 6.38889cqw; }
+  .genre { font-size: 14.60451cqw; }
+  .sloganHand { font-size: 18.68032cqw; }
+  .sloganStroke { width: 58.35018cqw; }
+  .about, .page[data-locale="be"] .about { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; padding: 0 8.61111cqw 9.16667cqw 10.27778cqw; }
+  .slogan { min-height: 41.47222cqw; margin: 0; }
   .sloganMain { font-size: 13.2409cqw; }
-  .sloganHand { left: 38%; top: 13.1cqw; width: 65%; min-height: 20cqw; padding: 1cqw 2cqw; font-size: clamp(25px, 10.2cqw, 58px); }
   .aboutCopy { padding-top: 0; }
-  .textLink { font-size: var(--body-size); margin-top: 1.4cqw; }
+  .bio { min-height: 94.44444cqw; }
+  .page[data-locale="be"] .bio p { display: block; }
+  .textLink { font-size: var(--body-size); margin-top: 1.38889cqw; }
   .book { margin: 0; }
   .bookVisual { display: flex; flex-direction: column; align-items: center; }
-  .bookImage { width: 100%; aspect-ratio: 363/283; }
+  .bookArtworkLink { width: 100%; overflow: clip; }
+  .bookImage { width: 100.83333%; margin-left: -.27778cqw; aspect-ratio: 363/283; }
   .bookLink { position: static; color: var(--muted-link); margin: 5.55556cqw auto 0; font-size: var(--body-size); }
   .bookArrow, .desktopLabel { display: none; }
   .mobileLabel { display: inline; }
-  /* The owner asked to keep this exact linked description on mobile too.
-     It isn't in the mobile Figma reference, so following sections grow naturally. */
-  .bookSummary { width: auto; margin: 5.55556cqw 10cqw 0; text-align: center; }
-  .platforms { padding: 7.5cqw 10cqw 0; }
-  .platforms h2 { margin-bottom: 12.44444cqw; }
-  .platformGrid { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; row-gap: 11.6cqw; }
+  /* The supplied RU/BE mobile frames omit the desktop project description. */
+  .bookSummary { display: none; }
+  .platforms { padding: 10.83333cqw 10cqw 0; }
+  .platforms h2 { margin-bottom: 11.55556cqw; }
+  .platformGrid { max-width: none; left: 0; padding-inline: .83333cqw; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; row-gap: 12.15278cqw; }
   .platformGrid li { order: var(--mobile-order); }
-  .platform { font-size: clamp(14px, 4.72222cqw, 20px); gap: 3.61111cqw; }
-  .platformIcon { width: clamp(65px, 20.33333cqw, 94px); }
-  .canvas > :global(.site-footer) { margin-top: 21.38889cqw; padding: 0 5cqw 2.77778cqw; }
+  .platform { font-size: clamp(14px, 4.72222cqw, 20px); line-height: 1.14; gap: 3.61111cqw; }
+  .platformIcon { width: 20.33333cqw; }
+  .canvas > :global(.site-footer) { margin-top: 21.52778cqw; padding: 0 5cqw 3.77778cqw; }
   .canvas :global(.site-footer__top) {
-    min-height: 73.61111cqw; grid-template-columns: minmax(0, 71.5fr) minmax(0, 28.5fr);
+    min-height: 73.33333cqw; grid-template-columns: minmax(0, 70.68fr) minmax(0, 29.32fr);
     gap: 7.77778cqw 0; align-content: start; padding-bottom: 3.61111cqw;
   }
   .canvas :global(.site-footer__top .brand) { grid-column: 1 / -1; width: 55.83333cqw; height: 31.94444cqw; }
   .canvas :global(.site-footer__contacts), .canvas :global(.site-footer__social) { margin-top: 0; font-size: clamp(12px, 4.10247cqw, 16px); }
   .canvas :global(.site-footer__contacts) { padding-right: 1em; }
-  .canvas :global(.site-footer__bottom) { padding-top: 2.77778cqw; font-size: clamp(12px, 3.33333cqw, 14px); }
+  .canvas :global(.site-footer__bottom) { padding: 2.77778cqw 0 0; font-size: clamp(12px, 3.33333cqw, 14px); }
+}
+
+/* Geometry from the four source frames (RU/BE, 1440/360). */
+.page {
+  --genre-art-x: 33.54167cqw;
+  --genre-art-y: 30.76389cqw;
+  --genre-art-w: 32.29167cqw;
+  --genre-first-x: 34.16667cqw;
+  --genre-first-y: 31.87500cqw;
+  --genre-second-x: 49.93056cqw;
+  --genre-second-y: 35.20833cqw;
+  --slogan-art-x: 17.84722cqw;
+  --slogan-art-y: 5.55556cqw;
+  --slogan-art-w: 25.76389cqw;
+  --slogan-first-w: 18.42964cqw;
+  --slogan-first-x: 15.47545cqw;
+  --slogan-first-y: 5.57047cqw;
+  --slogan-second-w: 19.65301cqw;
+  --slogan-second-x: 22.22127cqw;
+  --slogan-second-y: 7.30657cqw;
+  --stroke-x: 15.36702cqw;
+  --stroke-y: 6.23352cqw;
+}
+.page[data-locale="be"] {
+  --genre-art-x: 33.54167cqw;
+  --genre-art-y: 30.76389cqw;
+  --genre-art-w: 29.09722cqw;
+  --genre-first-x: 34.16667cqw;
+  --genre-first-y: 31.87500cqw;
+  --genre-second-x: 49.93056cqw;
+  --genre-second-y: 35.20833cqw;
+  --slogan-art-x: 11.38889cqw;
+  --slogan-art-y: 5.69444cqw;
+  --slogan-art-w: 24.37500cqw;
+  --slogan-first-w: 18.42964cqw;
+  --slogan-first-x: 8.39212cqw;
+  --slogan-first-y: 5.57048cqw;
+  --slogan-second-w: 19.65301cqw;
+  --slogan-second-x: 15.13794cqw;
+  --slogan-second-y: 7.30656cqw;
+  --stroke-x: 8.28369cqw;
+  --stroke-y: 6.23352cqw;
+}
+.page[data-locale="en"] .genre { font-size: 5.7cqw; }
+.page[data-locale="en"] .sloganHand { font-size: 6.7cqw; }
+.page[data-locale="en"] { --slogan-first-x: 14.5cqw; --slogan-first-w: 13cqw; --slogan-second-x: 17cqw; --slogan-second-w: 25cqw; }
+/* Designer's optical tracking: only the word “гурт”; 8% desktop / 11% mobile. */
+.page[data-locale="be"] .genre .handSecond { letter-spacing: .08em; }
+@media (max-width: $mobile) {
+.page {
+  --genre-art-x: 15.83333cqw;
+  --genre-art-y: 65.55556cqw;
+  --genre-art-w: 73.05556cqw;
+  --genre-first-x: 17.50000cqw;
+  --genre-first-y: 68.33333cqw;
+  --genre-second-x: 52.88900cqw;
+  --genre-second-y: 75.81639cqw;
+  --slogan-art-x: 34.86212cqw;
+  --slogan-art-y: 11.48456cqw;
+  --slogan-art-w: 52.56769cqw;
+  --slogan-first-w: 37.60316cqw;
+  --slogan-first-x: 30.00629cqw;
+  --slogan-first-y: 11.44506cqw;
+  --slogan-second-w: 40.09927cqw;
+  --slogan-second-x: 43.77013cqw;
+  --slogan-second-y: 14.98733cqw;
+  --stroke-x: 31.37207cqw;
+  --stroke-y: 12.72175cqw;
+}
+.page[data-locale="be"] {
+  --genre-art-x: 15.83333cqw;
+  --genre-art-y: 65.55556cqw;
+  --genre-art-w: 67.22222cqw;
+  --genre-first-x: 17.50000cqw;
+  --genre-first-y: 68.33333cqw;
+  --genre-second-x: 52.88900cqw;
+  --genre-second-y: 75.81638cqw;
+  --slogan-art-x: 27.52637cqw;
+  --slogan-art-y: 12.60124cqw;
+  --slogan-art-w: 49.73385cqw;
+  --slogan-first-w: 37.60316cqw;
+  --slogan-first-x: 21.39518cqw;
+  --slogan-first-y: 12.27839cqw;
+  --slogan-second-w: 40.09927cqw;
+  --slogan-second-x: 35.15901cqw;
+  --slogan-second-y: 15.82066cqw;
+  --stroke-x: 22.76096cqw;
+  --stroke-y: 13.55508cqw;
+}
+  .page[data-locale="en"] .genre { font-size: 12cqw; }
+  .page[data-locale="en"] .sloganHand { font-size: 10.6cqw; }
+  .page[data-locale="en"] {
+    --stroke-x: 24cqw;
+    --slogan-first-x: 25.5cqw; --slogan-first-y: 10.7cqw; --slogan-first-w: 19cqw;
+    --slogan-second-x: 28cqw; --slogan-second-y: 18cqw; --slogan-second-w: 49cqw;
+  }
+  .page[data-locale="be"] .genre .handSecond { letter-spacing: .11em; }
+}
+
+/* The RU mobile frame contains an intentional line break at this phrase. */
+@media (max-width: 420px) { .mobileBioBreak { display: block; } }
+
+@media (min-width: 900px) {
+  .page[data-locale="en"] {
+    --slogan-first-x: 17cqw;
+    --slogan-first-y: 6.7cqw;
+    --stroke-y: 5.2cqw;
+  }
 }

@@ -9,7 +9,7 @@ export const site = {
   social: [
     { label: "Instagram", href: "https://www.instagram.com/nevridaland/" },
     { label: "YouTube", href: "https://www.youtube.com/nevridaland" },
-    { label: "TikTok", href: null },
+    { label: "TikTok", href: "https://www.tiktok.com/@nevrida?_r=1&_t=ZS-9BqMDQOMha0" },
     { label: "VK", href: "https://vk.com/nevrida" },
   ],
 } as const;

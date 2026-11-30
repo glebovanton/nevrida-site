@@ -7,20 +7,21 @@ import { streaming } from "@/data/streaming";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowUpRight } from "./ArrowUpRight";
+import { HomeHandwriting } from "./HomeHandwriting";
 import styles from "./HomePage.module.scss";
 
 const art = "/figma/home-v2";
-const iconRoot = "/figma/svg";
+const iconRoot = art;
 
 // Each source SVG is the original Figma group (icon + outlined label).
 // Display its icon region only; the translated label is live HTML, not a path.
 const platformArt = {
-  youtube: { file: "home-youtube.svg", width: 184, x: 47.2, size: 93.6, mobileOrder: 1 },
-  yandex: { file: "home-yandex.svg", width: 190, x: 48, size: 93.6, mobileOrder: 2 },
-  apple: { file: "home-apple.svg", width: 184, x: 44.7, size: 93.6, mobileOrder: 4 },
-  spotify: { file: "home-spotify.svg", width: 184, x: 44.6, size: 93.6, mobileOrder: 3 },
-  vk: { file: "home-vk.svg", width: 184, x: 46.3, size: 93.3, mobileOrder: 5 },
-  mts: { file: "home-mts.svg", width: 94, x: 0, size: 93.6, mobileOrder: 6 },
+  youtube: { file: "platform-youtube.svg", width: 184, x: 47.2, size: 93.6, mobileOrder: 1 },
+  yandex: { file: "platform-yandex.svg", width: 190, x: 48, size: 93.6, mobileOrder: 2 },
+  apple: { file: "platform-apple.svg", width: 184, x: 44.7, size: 93.6, mobileOrder: 4 },
+  spotify: { file: "platform-spotify.svg", width: 184, x: 44.6, size: 93.6, mobileOrder: 3 },
+  vk: { file: "platform-vk.svg", width: 184, x: 46.3, size: 93.3, mobileOrder: 5 },
+  mts: { file: "platform-mts.svg", width: 94, x: 0, size: 93.6, mobileOrder: 6 },
 } as const satisfies Record<(typeof streaming)[number]["id"], { file: string; width: number; x: number; size: number; mobileOrder: number }>;
 
 type ArtName = "logo" | "polaroids" | "book";
@@ -71,8 +72,9 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = homeCopy[locale];
   const about = pages[locale].band;
   const talesUrl = pathFor(locale, "nevrida1");
+  const mobileBreak = "bioMobileBreakAfter" in t ? t.bioMobileBreakAfter : undefined;
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-locale={locale}>
       <div className={styles.canvas}>
         <SiteHeader locale={locale} figmaAssets />
         <main id="main" className={styles.main}>
@@ -80,21 +82,25 @@ export function HomePage({ locale }: { locale: Locale }) {
             <section className={styles.hero} aria-label="Nevrida">
               <h1 className="visually-hidden">Nevrida</h1>
               <ResponsiveArt name="logo" className={styles.logo} alt="Nevrida" width={726} height={431} priority />
-              <p className={styles.genre}>{t.genre}</p>
+              <HomeHandwriting kind="genre" locale={locale} words={t.genre} />
               <ResponsiveArt name="polaroids" className={styles.photos} alt="" width={589} height={622} priority />
             </section>
             <section className={styles.about} aria-label={about.title}>
               <h2 className={styles.slogan}>
                 <span className={styles.sloganMain}>{t.title[0]}<br />{t.title[1]}</span>
-                <span className={styles.sloganHand}>
-                  {t.line}
-                  <svg width="412" height="155" viewBox="0 0 412 155" fill="none" aria-hidden="true" focusable="false">
-                    <ellipse cx="206" cy="77.5" rx="199" ry="70" stroke="#ff3300" strokeWidth="6" />
-                  </svg>
-                </span>
+                <HomeHandwriting kind="slogan" locale={locale} words={t.line} />
+                <img className={styles.sloganStroke} src={`${art}/vector-31-stroke.svg`}
+                  alt="" aria-hidden="true" draggable="false" width={412} height={157} />
               </h2>
               <div className={styles.aboutCopy}>
-                {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <div className={styles.bio}>
+                  {about.paragraphs.map(paragraph => {
+                    const index = mobileBreak ? paragraph.indexOf(`${mobileBreak} `) : -1;
+                    if (index < 0 || !mobileBreak) return <p key={paragraph}>{paragraph}{" "}</p>;
+                    const end = index + mobileBreak.length;
+                    return <p key={paragraph}>{paragraph.slice(0, end)}<br className={styles.mobileBioBreak} />{paragraph.slice(end)}{" "}</p>;
+                  })}
+                </div>
                 <Link className={styles.textLink} href={pathFor(locale, "nevrida2")}>{t.read}</Link>
               </div>
             </section>
@@ -102,7 +108,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className={styles.lower}>
             <section className={styles.book} aria-label={pages[locale].tales.title}>
               <div className={styles.bookVisual}>
-                <ResponsiveArt name="book" className={styles.bookImage} alt={pages[locale].tales.title} width={1356} height={637} />
+                <Link className={styles.bookArtworkLink} href={talesUrl} aria-label={pages[locale].tales.title}>
+                  <ResponsiveArt name="book" className={styles.bookImage} alt="" width={1356} height={637} />
+                </Link>
                 <Link className={styles.bookLink} href={talesUrl}>
                   <span className={styles.desktopLabel}>{t.project}</span>
                   <span className={styles.mobileLabel}>{t.projectMobile}</span>
