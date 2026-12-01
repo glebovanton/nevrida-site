@@ -1,312 +1,294 @@
-/* Song screens are measured from four owner-provided Figma exports:
-   1440 x 1511/1999 and 360 x 1192/1988 (closed/open lyrics).
-   Styles are intentionally scoped: they never change home or editorial pages. */
+/* Song-only styles. Layout distances are measured in the two Figma canvases
+   (1440 and 360). The frame geometry comes from frame-ready, not CSS ellipses. */
+@font-face {
+  font-family: "Song Columbina AltCap";
+  src: url("/fonts/columbina-altcap.woff2") format("woff2"),
+       url("/fonts/columbinaaltcap.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 .song-figma {
-  --song-gold: #be9c4c;
-  --song-paper: #ede1ce;
+  --u: calc(100cqw / 1440);
+  --song-display: "Song Columbina AltCap", "Cormorant Garamond", Georgia, serif;
+  --song-gold: #bd9d52;
+  --song-paper: #ede2d0;
+  --frame-width: 71.25cqw;
+  --frame-cap: calc(var(--frame-width) * 330 / 1162);
+  --frame-bottom: 102;
+  --main-top: 64;
+  --main-bottom: 233;
+  --header-height: 114;
+  --title-height: 147;
+  --title-font: 80;
+  --title-gap: 32;
+  --title-line-height: .9;
+  --rule-gap: 24;
+  --music-gap: 27;
+  --more-gap: 30;
+  --lyrics-gap: 39;
+  --lyrics-open-gap: 33.2;
+  --lyrics-font: 19;
+  --lyrics-width: 483;
+  --button-width: 251;
+  --button-height: 35;
+  --button-font: 19;
+  --scene-width: 100%;
+  --scene-height: calc(1276 * var(--u));
+  --scene-x: 0px;
+  --scene-y: 0px;
+  --scene-size: 159.977% 129.415%;
+  --scene-position: 37.43% 58.43%;
+  --scene-gradient: linear-gradient(to bottom, transparent 50.55%, #000 100%);
+  --texture-width: 1617;
+  --texture-height: 1306;
+  --texture-x: -50;
+  --texture-bottom: -49;
+  --texture-image: url('/figma/song/texture-ready.webp');
+  --texture-size: 108.157% 108.121%;
+  --texture-position: 42.54% 64.99%;
   width: 100%;
   max-width: 1440px;
   min-height: 0;
   margin-inline: auto;
   overflow: clip;
   container-type: inline-size;
-  background: #030202;
+  background: #000;
   isolation: isolate;
+}
+.song-figma:has(.lyrics[open]) {
+  --main-bottom: 103;
+  --frame-bottom: 103;
+  --lyrics-gap: 38;
+  --texture-height: 1403;
+  --texture-bottom: -114;
+  --texture-image: url('/figma/song/texture-ready-open.webp');
+  --texture-size: 108.157% 100.646%;
+  --texture-position: 42.54% -309.84%;
+}
+/* The original /tsyabe-mala/ art is placed from the left in both Figma frames.
+   Other illustrations retain their existing crop until their own references arrive. */
+.song-figma[data-scene-crop="left"] {
+  --scene-width: calc(1444 * var(--u));
+  --scene-size: 100% 163.7047%;
+  --scene-position: 0% 63.3838%;
 }
 .song-figma__background {
   position: absolute;
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: #030202;
+  background: #000;
 }
 .song-figma__background::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 88.61111cqw;
-  /* Figma IMAGE/STRETCH: transform [0.62509, 0.14036], [0.77271, 0.13273].
-     Preserve the designer's original art crop rather than CSS background-cover. */
-  background-image: linear-gradient(to bottom, transparent 0%, transparent 43%, rgba(0,0,0,.25) 61%, #000 100%), var(--song-scene-desktop);
-  background-size: 100% 100%, 159.977% 129.415%;
-  background-position: center center, 37.43% 58.43%;
-  background-repeat: no-repeat, no-repeat;
+  top: var(--scene-y);
+  left: var(--scene-x);
+  width: var(--scene-width);
+  height: var(--scene-height);
+  background-image: var(--scene-gradient), var(--song-scene-desktop);
+  background-size: 100% 100%, var(--scene-size);
+  background-position: center, var(--scene-position);
+  background-repeat: no-repeat;
 }
 .song-figma__background::after {
   content: "";
   position: absolute;
-  inset: 44.8cqw 0 0;
-  background-image: url('/figma/song/grunge.webp');
-  background-size: 112% auto;
-  background-position: center top;
-  background-repeat: repeat-y;
-  opacity: .19;
+  left: calc(var(--texture-x) * var(--u));
+  bottom: calc(var(--texture-bottom) * var(--u));
+  width: calc(var(--texture-width) * var(--u));
+  height: calc(var(--texture-height) * var(--u));
+  background: var(--texture-image) var(--texture-position) / var(--texture-size) no-repeat;
+  opacity: .2;
+  mix-blend-mode: lighten;
 }
-/* Keep the original header and locale navigation interactive. */
+
+/* Shared navigation stays interactive; only its page-specific placement changes. */
 .song-figma .site-header {
   position: relative;
   flex: 0 0 auto;
-  height: 7.9166667cqw;
+  height: calc(var(--header-height) * var(--u));
   max-width: none;
-  padding: 2.5cqw 2.777778cqw 0;
+  padding: calc(35.67 * var(--u)) calc(40 * var(--u)) 0;
   margin: 0;
   align-items: flex-start;
 }
-.song-figma .site-header .brand { width: 4.35cqw; height: 2.89cqw; }
-
+.song-figma .site-header .brand {
+  width: calc(62.65 * var(--u));
+  height: calc(41.62 * var(--u));
+}
 .song-figma__main {
   position: relative;
-  display: block;
   flex: 0 0 auto;
   width: 100%;
-  padding: 4.444444cqw 0 16.180556cqw;
+  padding: calc(var(--main-top) * var(--u)) 0 calc(var(--main-bottom) * var(--u));
 }
-.song-figma:has(.lyrics[open]) .song-figma__main { padding-bottom: 7.083333cqw; }
 .song-figma__frame {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 71.25%;
-  margin: 0 auto;
-  padding: 0 0 9.236111cqw;
+  width: var(--frame-width);
+  margin-inline: auto;
+  padding: 0 0 calc(var(--frame-bottom) * var(--u));
   color: #080705;
   text-align: center;
   isolation: isolate;
 }
-.song-figma:has(.lyrics[open]) .song-figma__frame { padding-bottom: 9.861111cqw; }
-/* Piecewise Figma frame: the paper and straight rails flex with content,
-   while vector arches and original corner ornaments NEVER stretch vertically.
-   All measurements below come from frame 1:3235 (1026x736) and 1:3572 (1026x1355). */
-.song-figma__frame {
-  --frame-paper-top: 5.138889cqw; /* 74px at 1440px */
-  --frame-paper-bottom: 4.791667cqw; /* 69px */
-  --frame-dome-top-h: 14.305556cqw; /* 206px */
-  --frame-dome-bottom-h: 14.583333cqw; /* 210px */
-  --frame-ornament-top: 5.763889cqw; /* 83px */
-  --frame-ornament-bottom: 5.763889cqw;
-  --frame-ornament-inset: 1.041667cqw; /* 15px */
-  --frame-ornament-size: 13.888889cqw; /* 200px */
-  --frame-rails-top: 6.944444cqw;
-  --frame-rails-bottom: 6.944444cqw;
-  --frame-rails-inset: 3.07%; /* 31.5/1026 */
-  --frame-rails-width: .347222cqw; /* 5px */
-  --frame-arch-top: url('/figma/song/frame/arch-desktop-closed-top.svg');
-  --frame-arch-bottom: url('/figma/song/frame/arch-desktop-closed-bottom.svg');
-}
-.song-figma:has(.lyrics[open]) .song-figma__frame {
-  --frame-paper-top: 3.75cqw; /* 54px */
-  --frame-paper-bottom: 3.888889cqw; /* 56px */
-  --frame-dome-top-h: 12.777778cqw; /* 184px */
-  --frame-dome-bottom-h: 11.944444cqw; /* 172px */
-  --frame-ornament-top: 4.791667cqw; /* 69px */
-  --frame-ornament-bottom: 5.138889cqw; /* 74px */
-  --frame-ornament-inset: 1.458333cqw; /* 21px */
-  --frame-ornament-size: 13.333333cqw; /* 192px */
-  --frame-rails-top: 17.847222cqw; /* 257px, Figma's open long rail */
-  --frame-rails-bottom: 18.194444cqw; /* 262px */
-  --frame-arch-top: url('/figma/song/frame/arch-desktop-open-top.svg');
-  --frame-arch-bottom: url('/figma/song/frame/arch-desktop-open-bottom.svg');
-}
-.song-figma__frame-decoration {
+/* Vertical three-slice border-image. 330px at either end of the original
+   1162x834 SVG includes the entire arch and corner ornaments. Only the
+   straight central strip stretches, regardless of lyrics or screen width. */
+.song-figma__frame::before {
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  border: var(--frame-cap) solid transparent;
+  border-inline-width: 0;
+  border-image: url('/figma/song/frame/frame-ready.svg') 330 0 fill stretch;
 }
-.song-figma__frame-decoration > span { position: absolute; display: block; }
-.song-figma__paper-rect {
-  left: 0;
-  right: 0;
-  top: var(--frame-paper-top);
-  bottom: var(--frame-paper-bottom);
-  background-color: #ede2d0;
-}
-.song-figma__paper-dome { border-radius: 50%; background-color: #ede2d0; }
-.song-figma__paper-dome--top {
-  top: 0;
-  left: 13.645224%; /* x=140 of 1026 */
-  width: 72.709552%; /* 746 of 1026 */
-  height: var(--frame-dome-top-h);
-}
-.song-figma__paper-dome--bottom {
-  bottom: 0;
-  left: 12.768031%; /* 131 of 1026 */
-  width: 74.463938%; /* 764 of 1026 */
-  height: var(--frame-dome-bottom-h);
-}
-.song-figma__arch {
-  left: 0;
-  width: 100%;
-  aspect-ratio: 1026 / 120;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-.song-figma__arch--top { top: 0; background-image: var(--frame-arch-top); }
-.song-figma__arch--bottom { bottom: 0; background-image: var(--frame-arch-bottom); }
-.song-figma__frame-rails {
-  top: var(--frame-rails-top);
-  bottom: var(--frame-rails-bottom);
-  left: var(--frame-rails-inset);
-  right: var(--frame-rails-inset);
-  border-inline: var(--frame-rails-width) solid #bd9d52;
-}
-.song-figma__frame-rails::before,
-.song-figma__frame-rails::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-inline: .07cqw solid #bd9d52;
-}
-.song-figma__frame-rails::before { left: .24cqw; right: .24cqw; }
-.song-figma__frame-rails::after { left: .43cqw; right: .43cqw; border-inline-width: .035cqw; }
-.song-figma__ornament {
-  width: var(--frame-ornament-size);
-  height: var(--frame-ornament-size);
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.song-figma__ornament--top-left {
-  top: var(--frame-ornament-top);
-  left: var(--frame-ornament-inset);
-  background-image: url('/figma/song/frame/ornament-top-left.png');
-}
-.song-figma__ornament--top-right {
-  top: var(--frame-ornament-top);
-  right: var(--frame-ornament-inset);
-  background-image: url('/figma/song/frame/ornament-top-right.png');
-}
-.song-figma__ornament--bottom-left {
-  bottom: var(--frame-ornament-bottom);
-  left: var(--frame-ornament-inset);
-  background-image: url('/figma/song/frame/ornament-bottom-left.png');
-}
-.song-figma__ornament--bottom-right {
-  bottom: var(--frame-ornament-bottom);
-  right: var(--frame-ornament-inset);
-  background-image: url('/figma/song/frame/ornament-bottom-right.png');
-}
-.song-figma__title:has(> span) { flex-direction: column; }
-.song-figma__title > span { display:block; white-space: nowrap; }
 .song-figma__number {
   position: relative;
   flex: 0 0 auto;
-  width: 7.361111cqw;
-  height: 5.069444cqw;
-  margin-top: 5.694444cqw;
-  border: .12cqw solid var(--song-gold);
+  width: calc(106 * var(--u));
+  height: calc(73 * var(--u));
+  margin-top: calc(82 * var(--u));
+  border: calc(1.6 * var(--u)) solid var(--song-gold);
   border-radius: 50%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   color: var(--song-gold);
 }
 .song-figma__number::before,
 .song-figma__number::after {
   content: "";
   position: absolute;
-  top: 48%;
-  width: .42cqw;
-  height: .42cqw;
+  top: 50%;
+  width: calc(6 * var(--u));
+  aspect-ratio: 1;
+  transform: translateY(-50%);
   border-radius: 50%;
   background: var(--song-gold);
 }
-.song-figma__number::before { left: 18%; }
-.song-figma__number::after { right: 18%; }
-.song-figma__number-digits { font: 400 1.955cqw/1 var(--font-display); }
+.song-figma__number::before { left: 16.98%; }
+.song-figma__number::after { right: 16.98%; }
+.song-figma__number-digits { font: 500 calc(28.13 * var(--u))/1.228 var(--song-display); }
+.song-figma__frame[data-title-layout="extended"] {
+  --title-height: 180;
+  --title-font: 68;
+  --title-line-height: .88235;
+}
 .song-figma__title {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  flex: 0 0 auto;
-  width: 54%;
-  height: 10.208333cqw;
-  margin: 1.805556cqw 0 0;
+  align-items: center;
+  width: 78%;
+  min-height: calc(var(--title-height) * var(--u));
+  margin: calc(var(--title-gap) * var(--u)) 0 0;
+  font: 500 calc(var(--title-font) * var(--u))/var(--title-line-height) var(--song-display);
   color: #050503;
-  font: 700 5.55cqw/.83 var(--font-display);
-  letter-spacing: -.037em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.song-figma__frame--long-title .song-figma__title { width: 67%; height: auto; min-height: 10.208333cqw; padding-block: 1.25cqw; font-size: 3.35cqw; line-height: 1.08; letter-spacing: -.025em; white-space: normal; overflow-wrap: anywhere; }
+.song-figma__title > span { display: block; max-width: 100%; }
 .song-figma__rule {
-  flex: 0 0 auto;
-  width: 19.722222cqw;
-  height: .069444cqw;
-  margin-top: 2.291667cqw;
+  flex: none;
+  width: calc(284 * var(--u));
+  height: max(1px, var(--u));
+  margin-top: calc(var(--rule-gap) * var(--u));
   background: var(--song-gold);
 }
-.song-figma__music { width: 100%; margin-top: 2.152778cqw; }
+.song-figma__music {
+  width: 100%;
+  margin-top: calc(var(--music-gap) * var(--u));
+}
 .song-figma__music-icons {
-  position: relative;
-  width: 52.013889cqw;
-  height: 5.694444cqw;
-  margin: 0 auto;
-}
-.song-figma__music-icons picture,
-.song-figma__music-icons img { display: block; width: 100%; height: 100%; }
-.song-figma__music-hitareas {
-  position: absolute;
-  inset: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.1cqw;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: calc(16.6 * var(--u));
+  width: calc(749 * var(--u));
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
 }
-.song-figma__music-hitareas > a,
-.song-figma__music-hitareas > span { display: block; border-radius: .2cqw; }
-.song-figma__music-hitareas > a:hover { background: #e6c45a24; }
-.song-figma__music-hitareas > a:focus-visible { outline: .24cqw solid #e0a928; outline-offset: .2cqw; }
+.song-figma__music-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10.44 * var(--u));
+  min-width: 0;
+}
+.song-figma__music-icon {
+  display: block;
+  width: calc(56.56 * var(--u));
+  aspect-ratio: 1;
+  background: url('/figma/song/music-icons-ready.svg') var(--icon-position) 0 / 1324.2574% 144.9788% no-repeat;
+}
+.song-figma__music-label {
+  color: #858585;
+  font: 500 calc(13 * var(--u))/calc(15 * var(--u)) var(--font-text);
+  white-space: nowrap;
+}
+.song-figma__music-item[href]:hover .song-figma__music-icon { filter: brightness(1.13); }
+.song-figma__music-item[href]:focus-visible { outline: 2px solid #a87b27; outline-offset: 4px; }
 .song-figma__music-more {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 2.013889cqw;
-  margin: 1.458333cqw auto 0;
-  font: 500 1.319444cqw/1.4 var(--font-text);
-  color: #898989;
+  flex-wrap: wrap;
+  gap: .5em;
+  min-height: calc(29 * var(--u));
+  margin: calc(var(--more-gap) * var(--u)) auto 0;
+  font: 500 calc(19 * var(--u))/1.21 var(--font-text);
+  color: #858585;
 }
-.song-figma__music-more > * { text-decoration: underline; text-underline-offset: .18cqw; }
+.song-figma__music-more > * { text-decoration: underline; text-underline-offset: .15em; }
 .song-figma__music-more a:hover { color: #453c2e; }
 .song-figma .lyrics {
   width: 100%;
   max-width: 100%;
-  margin: 2.986111cqw auto 0;
+  margin: calc(var(--lyrics-gap) * var(--u)) auto 0;
 }
 .song-figma .lyrics__summary {
-  width: 17.430556cqw;
-  height: 2.430556cqw;
+  width: calc(var(--button-width) * var(--u));
+  height: calc(var(--button-height) * var(--u));
   margin: 0 auto;
-  border-radius: .43cqw;
+  border-radius: calc(6 * var(--u));
   background: #000;
-  color: #fff;
-  font: 500 1.319444cqw/1.2 var(--font-text);
+  color: var(--song-paper);
+  font: 500 calc(var(--button-font) * var(--u))/1.21 var(--font-text);
   text-transform: lowercase;
 }
-.song-figma .lyrics[open] { display: flex; flex-direction: column; align-items: center; }
-.song-figma .lyrics[open] .lyrics__summary { order: 2; margin-top: 0; }
+.song-figma .lyrics__summary:hover { background: #24201b; }
+.song-figma .lyrics[open] { display: flex; flex-direction: column; align-items: stretch; }
+.song-figma .lyrics[open]::details-content { width: 100%; }
+.song-figma .lyrics[open] .lyrics__summary { order: 2; margin-top: calc(var(--lyrics-open-gap) * var(--u)); }
 .song-figma .lyrics__content {
-  width: 33.541667cqw;
-  max-width: none;
-  flex: 0 0 auto;
+  width: calc(var(--lyrics-width) * var(--u));
+  max-width: 90%;
+  flex: none;
   margin: 0 auto;
   padding: 0;
-  color: #6a5327;
-  font: 500 1.319444cqw/1.19 var(--font-text);
+  color: #67562c;
+  font: 500 calc(var(--lyrics-font) * var(--u))/1.12 var(--font-text);
   white-space: pre-line;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 .song-figma .lyrics[open] .lyrics__content { order: 1; }
 
+/* Footer positions match the reference, with normal wrapping for translated content. */
 .song-figma .site-footer {
   position: relative;
-  flex: 0 0 auto;
+  flex: none;
   width: 100%;
-  min-height: 0;
-  height: 25.277778cqw;
-  padding: 0 2.777778cqw;
+  min-height: calc(362 * var(--u));
+  padding: 0 calc(40 * var(--u));
   background: transparent;
 }
 .song-figma .site-footer::before { display: none; }
@@ -315,180 +297,137 @@
   display: block;
   width: 100%;
   max-width: none;
-  height: 20.763889cqw;
+  min-height: calc(299 * var(--u));
+  height: auto;
   margin: 0;
 }
 .song-figma .site-footer__top .brand {
   position: absolute;
   top: 0;
   left: 0;
-  width: 18.75cqw;
-  height: 10.763889cqw;
+  width: calc(270 * var(--u));
+  height: calc(155 * var(--u));
+  margin: 0;
 }
 .song-figma .site-footer__contacts,
 .song-figma .site-footer__social {
   position: absolute;
-  top: 3.333333cqw;
-  left: 55.3%;
+  top: calc(48 * var(--u));
+  left: 55.22%;
+  width: 20%;
   margin: 0;
   gap: 0;
-  font: 500 1.319444cqw/1.42 var(--font-text);
+  font: 600 calc(19 * var(--u))/1.42 var(--font-text);
 }
-.song-figma .site-footer__social { left: 76.1%; }
-.song-figma .site-footer__heading { margin: 0 0 .12cqw; color: #a19d99; font-weight: 400; }
+.song-figma .site-footer__social { left: 76.1%; width: 23.9%; }
+.song-figma .site-footer__heading { margin: 0 0 calc(3 * var(--u)); color: #a19d99; font-weight: 400; }
+.song-figma .site-footer__social svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
 .song-figma .site-footer__bottom {
-  max-width: none;
   width: 100%;
+  max-width: none;
   border-top: 1px solid #777;
-  padding: .68cqw 0;
+  padding: calc(10 * var(--u)) 0;
   margin: 0;
-  font: 400 1.319444cqw/1.3 var(--font-text);
+  font: 400 calc(19 * var(--u))/1.3 var(--font-text);
   color: #999;
 }
 
-@media (max-width: 1023px) {
-  /* Tablet widths use the readable two-column/mobile composition.
-     The source Figma art is 360px; expand it fluidly up to 520px and
-     centre that single-column art rather than shrinking six icons/lyrics. */
-  .song-figma { max-width: 520px; }
+@media (max-width: 899px) {
+  .song-figma {
+    --u: calc(100cqw / 360);
+    --frame-width: 88.888889cqw;
+    --frame-cap: calc(var(--frame-width) * 160 / 431);
+    --frame-bottom: 77.23;
+    --main-top: 0;
+    --main-bottom: 67.17;
+    --header-height: 94;
+    --title-height: 72;
+    --title-font: 41;
+    --title-gap: 17.52;
+    --rule-gap: 13.16;
+    --music-gap: 24;
+    --more-gap: 18;
+    --lyrics-gap: 39;
+    --lyrics-open-gap: 42.6;
+    --lyrics-font: 17;
+    --lyrics-width: 223;
+    --button-width: 181;
+    --button-height: 30.6;
+    --button-font: 16.6135;
+    --scene-width: 248.333333cqw;
+    --scene-height: 359.722222cqw;
+    --scene-x: -72.222222cqw;
+    --scene-y: -12.5cqw;
+    --scene-gradient: linear-gradient(to bottom, transparent 43%, rgba(0,0,0,.3) 65%, #000 100%);
+    --texture-width: 684;
+    --texture-height: 565;
+    --texture-x: -96;
+    --texture-bottom: -49;
+    --texture-size: 108.157% 105.633%;
+    --texture-position: 42.54% 91.53%;
+    max-width: 520px;
+  }
+  .song-figma:has(.lyrics[open]) {
+    --main-bottom: 67.32;
+    --frame-bottom: 92.08;
+    --lyrics-gap: 35;
+    --texture-height: 565;
+    --texture-bottom: 0;
+    --texture-image: url('/figma/song/texture-ready.webp');
+    --texture-size: 108.157% 105.633%;
+    --texture-position: 42.54% 91.53%;
+  }
+  .song-figma[data-scene-crop="left"] {
+    --scene-height: calc(1276 * var(--u));
+    --scene-x: 0px;
+    --scene-y: 0px;
+    --scene-gradient: linear-gradient(to bottom, transparent 56.9%, #000 82.1%);
+  }
   .song-figma__background::before {
-    height: 359.722222cqw;
-    width: 248.333333cqw;
-    left: -72.222222cqw;
-    top: -12.5cqw;
-    background-image: linear-gradient(to bottom, transparent 0%, transparent 43%, rgba(0,0,0,.3) 65%, #000 100%), var(--song-scene-mobile);
-    background-size: 100% 100%, 159.977% 129.415%;
-    background-position: center center, 37.43% 58.43%;
+    background-image: var(--scene-gradient), var(--song-scene-mobile);
   }
-  .song-figma__background::after {
-    inset: 201.666667cqw 0 0;
-    background-size: auto 156.944444cqw;
-    background-position: center top;
-  }
-  .song-figma .site-header {
-    width: 100%;
-    height: 26.111111cqw;
-    padding: 7.222222cqw 5.555556cqw 0;
-    align-items: flex-start;
-  }
-  .song-figma .site-header .brand { width: 14.166667cqw; height: 9.444444cqw; }
-  .song-figma__main { padding: 0 0 18.611111cqw; }
-  .song-figma:has(.lyrics[open]) .song-figma__main { padding-bottom: 18.611111cqw; }
-  .song-figma__frame { width: 88.888889%; padding-bottom: 21.388889cqw; }
-  .song-figma:has(.lyrics[open]) .song-figma__frame { padding-bottom: 25.555556cqw; }
-  /* Original 320px mobile Figma frame is independently measured: x20..340.
-     The same ornaments/arches keep their proportions at 320/360/390/420px. */
-  .song-figma__frame {
-    --frame-paper-top: 4.166667cqw; /* 15px */
-    --frame-paper-bottom: 4.444444cqw; /* 16px */
-    --frame-dome-top-h: 31.388889cqw; /* 113px */
-    --frame-dome-bottom-h: 32.222222cqw; /* 116px */
-    --frame-ornament-top: 6.666667cqw; /* 24px */
-    --frame-ornament-bottom: 6.388889cqw; /* 23px */
-    --frame-ornament-inset: 2.5cqw; /* 9px */
-    --frame-ornament-size: 25.833333cqw; /* 93px */
-    --frame-rails-top: 30cqw; /* 108px */
-    --frame-rails-bottom: 29.444444cqw; /* 106px */
-    --frame-rails-inset: 4.34375%; /* 13.9/320 */
-    --frame-rails-width: .611111cqw; /* 2.2px */
-    --frame-arch-top: url('/figma/song/frame/arch-mobile-closed-top.svg');
-    --frame-arch-bottom: url('/figma/song/frame/arch-mobile-closed-bottom.svg');
-  }
-  .song-figma:has(.lyrics[open]) .song-figma__frame {
-    --frame-paper-top: 4.166667cqw;
-    --frame-paper-bottom: 4.722222cqw; /* 17px */
-    --frame-dome-top-h: 31.388889cqw;
-    --frame-dome-bottom-h: 32.222222cqw;
-    --frame-ornament-top: 6.666667cqw;
-    --frame-ornament-bottom: 6.388889cqw;
-    --frame-ornament-inset: 2.5cqw;
-    --frame-ornament-size: 25.833333cqw;
-    --frame-rails-top: 30cqw;
-    --frame-rails-bottom: 29.444444cqw;
-    --frame-rails-inset: 4.34375%;
-    --frame-rails-width: .611111cqw;
-    --frame-arch-top: url('/figma/song/frame/arch-mobile-open-top.svg');
-    --frame-arch-bottom: url('/figma/song/frame/arch-mobile-open-bottom.svg');
-  }
-  .song-figma__paper-dome--top { left: 13.645%; width: 72.71%; }
-  .song-figma__paper-dome--bottom { left: 12.8125%; width: 74.375%; }
-  .song-figma__arch { aspect-ratio: 320 / 82; }
-  .song-figma__frame-rails::before { left: .86cqw; right: .86cqw; border-inline-width: .1944cqw; }
-  .song-figma__frame-rails::after { left: 1.14cqw; right: 1.14cqw; border-inline-width: .0833cqw; }
+  .song-figma__frame::before { border-image: url('/figma/song/frame/frame-ready-mobile.png') 160 0 fill stretch; }
+  .song-figma .site-header { padding: calc(26 * var(--u)) calc(20 * var(--u)) 0; }
+  .song-figma .site-header .brand { width: calc(51 * var(--u)); height: calc(34 * var(--u)); }
   .song-figma__number {
-    width: 17.222222cqw;
-    height: 11.944444cqw;
-    margin-top: 11.944444cqw;
-    border-width: .28cqw;
+    width: calc(62 * var(--u));
+    height: calc(42.7 * var(--u));
+    margin-top: calc(43 * var(--u));
+    border-width: calc(.94 * var(--u));
   }
-  .song-figma__number::before,
-  .song-figma__number::after { width: .7cqw; height: .7cqw; }
-  .song-figma__number-digits { font-size: 4.45cqw; }
-  .song-figma__title {
-    width: 86%;
-    height: 20cqw;
-    margin-top: 8.055556cqw;
-    font: 700 11.45cqw/.85 var(--font-display);
-    letter-spacing: -.04em;
+  .song-figma__number::before, .song-figma__number::after { width: calc(3.51 * var(--u)); }
+  .song-figma__number-digits { font-size: calc(16.4534 * var(--u)); }
+  .song-figma__frame[data-title-layout="extended"] {
+    --title-height: 60.62;
+    --title-font: 23;
+    --title-line-height: .87855;
   }
-  .song-figma__frame--long-title .song-figma__title { width: 91%; height: auto; min-height: 20cqw; padding-block: 2cqw; font-size: 6.6cqw; line-height: 1.12; }
-  .song-figma__rule { width: 44.166667cqw; height: .277778cqw; margin-top: 8.333333cqw; }
-  .song-figma__music { margin-top: 6.666667cqw; }
-  .song-figma__music-icons { width: 60cqw; height: 80.555556cqw; }
-  .song-figma__music-hitareas { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3.4cqw 3.3cqw; }
-  .song-figma__music-more {
-    min-height: 8.055556cqw;
-    margin-top: 5cqw;
-    font: 400 5.277778cqw/1.2 var(--font-text);
+  .song-figma__title { width: 84%; }
+  .song-figma__rule { width: calc(159 * var(--u)); }
+  .song-figma__music-icons {
+    width: calc(206 * var(--u));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0;
+    row-gap: calc(22 * var(--u));
   }
-  .song-figma .lyrics { margin-top: 10.833333cqw; }
-  .song-figma:has(.lyrics[open]) .lyrics { margin-top: 10cqw; }
-  .song-figma .lyrics__summary {
-    width: 50.277778cqw;
-    height: 8.5cqw;
-    border-radius: 2.1cqw;
-    font: 500 4.25cqw/1.2 var(--font-text);
-  }
-  .song-figma .lyrics__content {
-    width: 61.944444cqw;
-    font: 500 4.722222cqw/1.18 var(--font-text);
-  }
-  .song-figma .lyrics[open] .lyrics__summary { margin-top: 6.666667cqw; }
-  .song-figma .site-footer {
-    height: 84.722222cqw;
-    padding: 0 5.555556cqw;
-  }
-  .song-figma .site-footer__top {
-    height: 73.611111cqw;
-    display: block;
-    position: relative;
-  }
+  .song-figma__music-more { font-weight: 400; }
+  .song-figma .lyrics__summary { border-radius: calc(7.5 * var(--u)); }
+  .song-figma .site-footer { min-height: calc(305 * var(--u)); padding: 0 calc(20 * var(--u)); }
+  .song-figma .site-footer__top { min-height: calc(265 * var(--u)); }
   .song-figma .site-footer__top .brand {
-    width: 56.388889cqw;
-    height: 32.5cqw;
-    position: absolute;
-    left: 0;
-    top: 0;
-    margin: 0;
+    left: calc(-1 * var(--u));
+    width: calc(201 * var(--u));
+    height: calc(115 * var(--u));
   }
   .song-figma .site-footer__contacts,
   .song-figma .site-footer__social {
-    position: absolute;
-    top: 40.833333cqw;
-    left: 0;
-    width: 61%;
-    margin: 0;
-    font: 500 3.611111cqw/1.5 var(--font-text);
+    top: calc(143 * var(--u));
+    left: calc(-2 * var(--u));
+    width: calc(201 * var(--u));
+    font: 600 calc(14.7689 * var(--u))/1.42 var(--font-text);
   }
-  .song-figma .site-footer__social { left: 70%; width: 32%; }
-  .song-figma .site-footer__bottom {
-    height: 11.111111cqw;
-    padding-top: 2.222222cqw;
-    font: 400 3.611111cqw/1.2 var(--font-text);
-  }
+  .song-figma .site-footer__social { left: calc(227 * var(--u)); width: calc(100 * var(--u)); }
+  .song-figma .site-footer__social svg { width: calc(12.44 * var(--u)); height: calc(12.44 * var(--u)); }
+  .song-figma .site-footer__heading { margin-bottom: calc(2.35 * var(--u)); }
+  .song-figma .site-footer__bottom { padding-top: calc(10 * var(--u)); font-size: calc(12 * var(--u)); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .song-figma * { scroll-behavior: auto; }
-}
-

@@ -7,7 +7,7 @@
   "zabiary-miane": { "desktop": "/artwork/zabiary-miane.webp" },
   "taverna-dlya-syabrou": { "desktop": "/artwork/taverna-dlya-syabrou.webp" },
   "kalyhanka": { "desktop": "/artwork/kalyhanka.webp" },
-  "tsyabe-mala": { "desktop": "/artwork/tsyabe-mala.webp" },
+  "tsyabe-mala": { "desktop": "/figma/song/tsyabe-mala-scene.webp", "crop": "left" },
   "vouchaya-krou": { "desktop": "/artwork/vouchaya-krou.webp" },
   "zhahi": { "desktop": "/artwork/zhahi.webp" },
   "ty-geta-ya": { "desktop": "/artwork/ty-geta-ya.webp" }
