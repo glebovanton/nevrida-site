@@ -1,3 +1,4 @@
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
@@ -10,4 +11,9 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+export default (phase: string) => ({
+  ...config,
+  output: phase === PHASE_DEVELOPMENT_SERVER
+      ? undefined
+      : ("export" as const),
+});

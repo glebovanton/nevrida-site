@@ -1,7 +1,6 @@
-/* Scoped styles: the shared SiteHeader/SiteFooter and every existing page remain unchanged.
-   The two reference widths are 1440 and 360 CSS pixels. Art scales uniformly. */
+/* All measurements belong to this 404 shell. The shared header and footer
+   retain their markup, links and menu behaviour on every other page. */
 $desktop: 900px;
-$mobile-limit: 560px;
 
 .page {
   min-height: 100vh;
@@ -12,12 +11,11 @@ $mobile-limit: 560px;
 }
 
 .canvas {
-  position: relative;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: $mobile-limit;
+  max-width: 560px;
   min-height: 100svh;
   margin-inline: auto;
   background: #000 url('/figma/404/background-mobile.webp') center top / 100% auto no-repeat;
@@ -26,12 +24,11 @@ $mobile-limit: 560px;
 
 .main {
   display: flex;
-  flex: 1 0 auto;
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  /* Header ends at y=84; original numeral starts at y=142.812. */
-  padding: 16.337cqw 5.5556cqw 10.6cqw;
+  /* Figma 360: header 84, numeral y=142.812. */
+  padding: 16.33675cqw 5.55556cqw 12.08333cqw;
   text-align: center;
 }
 
@@ -44,13 +41,12 @@ $mobile-limit: 560px;
 .art {
   position: relative;
   display: block;
-  width: 76.5444cqw;
+  width: 76.54407cqw;
   max-width: 100%;
-  aspect-ratio: 275.56 / 118.347;
+  aspect-ratio: 275.55865 / 118.34668;
   margin-inline: auto;
   isolation: isolate;
-  /* Mobile reference group is 1.22px to the left of the canvas center. */
-  transform: translateX(-.3389cqw);
+  transform: translateX(-.33908cqw);
   pointer-events: none;
 
   > img, > picture {
@@ -62,15 +58,14 @@ $mobile-limit: 560px;
 .four {
   width: 30.6776%;
   height: auto;
-  top: 2.858%;
-  filter: drop-shadow(0 .45cqw .25cqw #0006);
+  top: 2.8575%;
 }
 
 .fourRight { right: 0; z-index: 2; }
-.fourLeft { left: 0; z-index: 2; }
+.fourLeft { left: 0; z-index: 2; filter: drop-shadow(0 .493cqw .493cqw #0006); }
 
 .fern {
-  /* Rotated original image-fill bounding box, not the visible alpha bounds. */
+  /* Rotated source-image bounding box, including its transparent margins. */
   top: -63.214%;
   left: 6.994%;
   width: 94.046%;
@@ -80,14 +75,15 @@ $mobile-limit: 560px;
 
 .fernForeground {
   z-index: 3;
-  /* Bounding box of Figma's Vector 94 boolean subtraction, relative to the fern. */
+  /* The boolean subtraction is not exported; keep the foreground leaf
+     inside its original Figma bounds. */
   clip-path: inset(42.83% 15.22% 37.47% 72.70%);
 }
 
 .zero {
   top: 0;
-  left: 34.94%;
-  width: 30.85%;
+  left: 34.934%;
+  width: 30.846%;
   z-index: 2;
 
   img { display: block; width: 100%; height: auto; }
@@ -95,36 +91,37 @@ $mobile-limit: 560px;
 
 .message {
   display: block;
-  margin-top: 6.9cqw;
-  color: #828282;
-  font: 500 clamp(16px, 5.5556cqw, 25.85px)/1.21 var(--font-text);
+  margin-top: 6.90028cqw;
+  color: #737373;
+  font: 500 clamp(16px, 5.55556cqw, 25.85px)/1.2102272 var(--font-text);
   text-transform: uppercase;
   overflow-wrap: anywhere;
+  transform: translateX(.13889cqw);
 }
 
 .home {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 44px;
-  width: max-content;
-  min-width: min(60.5cqw, 272px);
+  box-sizing: border-box;
+  width: 60.78556cqw;
   max-width: 100%;
-  margin-top: 4.5cqw;
-  padding: .5rem 1.5rem;
+  min-height: max(44px, 11.395cqw);
+  margin-top: 4.81cqw;
+  padding: 2px .5em 0;
   text-transform: uppercase;
-  font: 500 clamp(18px, 5.6136cqw, 25.85px)/1.21 var(--font-text);
+  font: 500 clamp(16px, 5.61364cqw, 25.85px)/1.2102272 var(--font-text);
   isolation: isolate;
   text-decoration: none;
-  transform: translateX(2.6cqw);
+  transform: translateX(2.68486cqw);
 
   &::before {
     content: '';
     position: absolute;
     pointer-events: none;
-    inset: 50% -1% auto;
-    aspect-ratio: 272 / 53;
-    background: url('/figma/404/home-ring.svg') center / contain no-repeat;
+    inset: 50% 0 auto;
+    aspect-ratio: 218.828 / 41.022;
+    background: url('/figma/404/home-ring-mobile.svg') center / contain no-repeat;
     transform: translateY(-50%);
     z-index: -1;
   }
@@ -132,17 +129,21 @@ $mobile-limit: 560px;
   &:hover { color: #f1bdb6; }
 }
 
-/* Share site navigation/contact markup. Only the 404 shell changes sizing. */
 .canvas :global(.site-header) {
-  height: 23.3333cqw;
-  min-height: 72px;
-  padding: 7.2222cqw 5.5556cqw 0;
+  height: 23.33333cqw;
+  flex: 0 0 auto;
+  padding: 7.22222cqw 5.55556cqw 0;
   align-items: flex-start;
 }
-.canvas :global(.site-header) :global(.brand) { width: 14.1667cqw; height: 9.4444cqw; }
+.canvas :global(.site-header) :global(.brand) {
+  width: 14.16667cqw;
+  height: 9.44444cqw;
+}
+
 .canvas :global(.site-footer) {
   min-height: 0;
-  padding: 0 5.5556cqw;
+  margin-top: auto;
+  padding: 0 5.55556cqw;
   background: transparent;
   isolation: auto;
 }
@@ -151,31 +152,44 @@ $mobile-limit: 560px;
   display: grid;
   height: auto;
   min-height: 0;
-  grid-template-columns: minmax(0, 1fr) minmax(25.8333cqw, max-content);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25.83333cqw);
   align-items: start;
-  gap: 7.7cqw 10px;
-  padding-bottom: 4.1cqw;
+  gap: 7.77778cqw 2.77778cqw;
+  padding-bottom: 3.81cqw;
 }
 .canvas :global(.site-footer__top) :global(.brand) {
-  width: 55.8333cqw;
-  height: 31.9444cqw;
+  width: 55.83333cqw;
+  height: 31.94444cqw;
   grid-column: 1 / -1;
-  margin: 0;
+  margin: 0 0 0 -.27778cqw;
 }
 .canvas :global(.site-footer__contacts),
 .canvas :global(.site-footer__social) {
   min-width: 0;
   margin: 0;
   gap: 0;
-  font: 600 clamp(12px, 4.1025cqw, 19px)/1.41 var(--font-text);
+  font: 600 clamp(12px, 4.102474cqw, 19px)/1.2102272 var(--font-text);
 }
-.canvas :global(.site-footer__heading) { margin: 0 0 .22em; color: #949494; }
-.canvas :global(.site-footer__contacts) a { overflow-wrap: anywhere; }
-.canvas :global(.site-footer__bottom) {
-  padding: 2.4cqw 0 4.1cqw;
+.canvas :global(.site-footer__contacts) { margin-left: -.55556cqw; }
+.canvas :global(.site-footer__heading) {
+  margin: 0;
   color: #949494;
-  border-top-color: #d8d8d8;
-  font: 400 clamp(11px, 3.3333cqw, 19px)/1.21 var(--font-text);
+  padding-bottom: .36877em;
+}
+.canvas :global(.site-footer__contacts) a,
+.canvas :global(.site-footer__social) a,
+.canvas :global(.site-footer__pending) { padding-bottom: .21077em; }
+.canvas :global(.site-footer__contacts) a { overflow-wrap: anywhere; }
+.canvas :global(.site-footer__social) a {
+  max-width: 100%;
+  white-space: nowrap;
+}
+.canvas :global(.site-footer__social) svg { margin-inline-start: .34em; }
+.canvas :global(.site-footer__bottom) {
+  padding: 2.77778cqw 0 4.35556cqw;
+  color: #949494;
+  border-top-color: #fff;
+  font: 400 clamp(11px, 3.33333cqw, 19px)/1.2102272 var(--font-text);
 }
 
 @media (min-width: $desktop) {
@@ -184,51 +198,63 @@ $mobile-limit: 560px;
     background-image: url('/figma/404/background-desktop.webp');
   }
   .main {
-    /* Header ends at 114px, the glyph group begins at y=334.924. */
-    padding: 15.342cqw 2.7778cqw 5.3cqw;
+    /* Figma 1440: header 114, numeral y=334.924. */
+    padding: 15.34193cqw 2.77778cqw 5.32597cqw;
   }
   .art {
-    width: 43.1347cqw;
-    aspect-ratio: 621.14 / 266.766;
-    transform: translateX(-.1076cqw);
+    width: 43.13483cqw;
+    aspect-ratio: 621.1416 / 266.76642;
+    transform: translateX(-.10763cqw);
   }
-  .fern { left: 6.992%; top: -63.214%; width: 94.046%; }
+  .fern { left: 6.99161%; top: -63.214%; width: 94.046%; }
+  .fourLeft { filter: drop-shadow(0 .27778cqw .27778cqw #0006); }
+  .zero { left: 34.934%; width: 30.74984%; }
   .message {
-    margin-top: 3.84cqw;
-    font-size: clamp(19px, 1.79514cqw, 25.85px);
-  }
-  .home {
-    min-width: 18.89cqw;
-    margin-top: 2.75cqw;
-    padding: .45rem 1.5rem;
-    font-size: clamp(19px, 1.79514cqw, 25.85px);
+    margin-top: 3.84096cqw;
+    font-size: clamp(16px, 1.795139cqw, 25.85px);
     transform: translateX(1.5625cqw);
   }
-  .canvas :global(.site-header) {
-    height: 7.9167cqw;
-    padding: 2.5cqw 2.7778cqw 0;
+  .home {
+    width: 19.53299cqw;
+    min-height: max(44px, 3.73681cqw);
+    margin-top: 2.51463cqw;
+    padding: 0 .5em .70694cqw;
+    font-size: clamp(16px, 1.795139cqw, 25.85px);
+    transform: translateX(1.59566cqw);
+
+    &::before {
+      aspect-ratio: 281.275 / 53.81;
+      background-image: url('/figma/404/home-ring.svg');
+    }
   }
-  .canvas :global(.site-header) :global(.brand) { width: 4.375cqw; height: 2.9167cqw; }
-  .canvas :global(.site-footer) { padding-inline: 2.7778cqw; }
+  .canvas :global(.site-header) {
+    height: 7.91667cqw;
+    padding: 2.47721cqw 2.77778cqw 0;
+  }
+  .canvas :global(.site-header) :global(.brand) {
+    width: 4.35061cqw;
+    height: 2.89026cqw;
+  }
+  .canvas :global(.site-footer) { padding-inline: 2.77778cqw; }
   .canvas :global(.site-footer__top) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 17.4cqw) minmax(0, 22.5694cqw);
-    min-height: 20.8333cqw;
+    grid-template-columns: minmax(0, 55.22059%) minmax(0, 20.88235%) minmax(0, 1fr);
+    min-height: 20.69444cqw;
     padding: 0;
-    column-gap: 2.4cqw;
+    gap: 0;
   }
   .canvas :global(.site-footer__top) :global(.brand) {
     grid-column: auto;
     width: 18.75cqw;
-    height: 10.7639cqw;
+    height: 10.76389cqw;
+    margin: 0;
   }
   .canvas :global(.site-footer__contacts),
   .canvas :global(.site-footer__social) {
-    margin-top: 3.3333cqw;
-    font-size: clamp(14px, 1.31944cqw, 19px);
+    margin: 3.33333cqw 0 0;
+    font-size: clamp(14px, 1.319444cqw, 19px);
   }
   .canvas :global(.site-footer__bottom) {
-    padding: .5cqw 0 1.38cqw;
-    font-size: clamp(13px, 1.31944cqw, 19px);
+    padding: .83333cqw 0 1.19cqw;
+    font-size: clamp(13px, 1.319444cqw, 19px);
   }
 }
-
