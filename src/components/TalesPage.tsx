@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { pages } from "@/data/pages";
+import type { ReactNode } from "react";
+import { pages, talesIntroBreaks } from "@/data/pages";
 import { messages, pathFor, type Locale } from "@/data/i18n";
 import { songs, type Song } from "@/data/songs";
 import { release } from "@/data/streaming";
@@ -32,7 +33,7 @@ function Bookmark({ song, locale, label }: { song: Song; locale: Locale; label: 
     <Link href={pathFor(locale, song.slug)} className={styles.bookmark}
       aria-label={`${label} №${number}: ${song.title}`} title={song.title}>
       <span className={styles.bookmarkText} aria-hidden="true">
-        <span className={styles.bookmarkWord}>{label} </span><span>№{number}</span>
+        <span className={styles.bookmarkWord}>{label}{"\u00a0"}</span><span>№{number}</span>
       </span>
     </Link>
   );
@@ -58,6 +59,22 @@ function AlbumLink({ copy, locale }: { copy: TalesCopy; locale: Locale }) {
   ) : (
     <span className={styles.listen} aria-disabled="true" title={messages[locale].music.pending}>{copy.listen}</span>
   );
+}
+
+/** Keep authored Figma wraps without duplicating text or fixing its height. */
+function IntroText({ text, locale }: { text: string; locale: Locale }) {
+  const parts: ReactNode[] = [];
+  let offset = 0;
+
+  for (const { before, at } of talesIntroBreaks[locale] ?? []) {
+    const index = text.indexOf(` ${before}`, offset);
+    if (index < 0) continue;
+    parts.push(text.slice(offset, index), " ",
+      <br key={index} className={styles.introBreak} data-layout={at} />);
+    offset = index + 1;
+  }
+
+  return <>{parts}{text.slice(offset)}</>;
 }
 
 function BuyLink({ label }: { label: string }) {
@@ -116,7 +133,11 @@ export function TalesPage({ locale }: { locale: Locale }) {
               <div className={styles.introGrid}>
                 <h1 id="tales-title" className={styles.albumTitle}><span>{copy.albumLabel}</span>{copy.albumName}</h1>
                 <div className={styles.introCopy}>
-                  {copy.intro.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  <p className={styles.introParagraphs}>
+                    {copy.intro.map((paragraph, index) => (
+                      <span key={index}>{index > 0 && " "}<IntroText text={paragraph} locale={locale} /></span>
+                    ))}
+                  </p>
                   <AlbumLink copy={copy} locale={locale} />
                 </div>
               </div>
