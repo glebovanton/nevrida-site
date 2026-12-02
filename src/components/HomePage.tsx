@@ -8,6 +8,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowUpRight } from "./ArrowUpRight";
 import { HomeHandwriting } from "./HomeHandwriting";
+import { ResponsivePicture } from "./ResponsivePicture";
 import styles from "./HomePage.module.scss";
 
 const art = "/figma/home-v2";
@@ -26,17 +27,19 @@ const platformArt = {
 
 type ArtName = "logo" | "polaroids" | "book";
 
+const artSizes: Record<ArtName, { desktop: string; mobile: string }> = {
+  logo: { desktop: "min(50.42vw, 726px)", mobile: "min(88.89vw, 534px)" },
+  polaroids: { desktop: "min(40.91vw, 590px)", mobile: "min(93.89vw, 564px)" },
+  book: { desktop: "min(94.17vw, 1356px)", mobile: "min(100.84vw, 605px)" },
+};
+
 function ResponsiveArt({ name, className, alt, width, height, priority = false }: {
   name: ArtName; className: string; alt: string; width: number; height: number; priority?: boolean;
 }) {
-  return (
-    <picture className={className}>
-      <source media="(max-width: 899px)" srcSet={`${art}/${name}-mobile.webp`} />
-      <img src={`${art}/${name}-desktop.webp`} alt={alt} width={width} height={height}
-        loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined}
-        decoding="async" draggable="false" />
-    </picture>
-  );
+  const sizes = artSizes[name];
+  return <ResponsivePicture src={`${art}/${name}-desktop.webp`} mobile={`${art}/${name}-mobile.webp`}
+    className={className} alt={alt} width={width} height={height} priority={priority}
+    sizes={sizes.desktop} mobileSizes={sizes.mobile} />;
 }
 
 function Platforms({ locale }: { locale: Locale }) {

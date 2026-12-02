@@ -1,0 +1,8 @@
+/* Reserve the actual source ratio, not the rounded ratio of a smaller WebP.
+   When there is no manifest entry, keep the original width/height hints. */
+@media (width > 899px) {
+  .picture[data-desktop-ratio] > img { aspect-ratio: var(--responsive-ratio-desktop); }
+}
+@media (max-width: 899px) {
+  .picture[data-mobile-ratio] > img { aspect-ratio: var(--responsive-ratio-mobile); }
+}

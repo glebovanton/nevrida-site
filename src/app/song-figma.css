@@ -34,12 +34,6 @@
   --button-width: 251;
   --button-height: 35;
   --button-font: 19;
-  --scene-width: 100%;
-  --scene-height: calc(1276 * var(--u));
-  --scene-x: 0px;
-  --scene-y: 0px;
-  --scene-size: 159.977% 129.415%;
-  --scene-position: 37.43% 58.43%;
   --scene-gradient: linear-gradient(to bottom, transparent 50.55%, #000 100%);
   --texture-width: 1617;
   --texture-height: 1306;
@@ -67,13 +61,6 @@
   --texture-size: 108.157% 100.646%;
   --texture-position: 42.54% -309.84%;
 }
-/* The original /tsyabe-mala/ art is placed from the left in both Figma frames.
-   Other illustrations retain their existing crop until their own references arrive. */
-.song-figma[data-scene-crop="left"] {
-  --scene-width: calc(1444 * var(--u));
-  --scene-size: 100% 163.7047%;
-  --scene-position: 0% 63.3838%;
-}
 .song-figma__background {
   position: absolute;
   z-index: -1;
@@ -81,17 +68,32 @@
   pointer-events: none;
   background: #000;
 }
-.song-figma__background::before {
+/* Original Figma geometry is shared by the renderer and the offline
+   generator. The gradient and texture remain separate, unchanged layers. */
+.song-figma__scene {
+  position: absolute;
+  display: block;
+  top: var(--scene-desktop-y);
+  left: var(--scene-desktop-x);
+  width: var(--scene-desktop-width);
+  height: var(--scene-desktop-height);
+  overflow: hidden;
+}
+.song-figma__scene > img {
+  position: absolute;
+  display: block;
+  top: var(--scene-desktop-image-y);
+  left: var(--scene-desktop-image-x);
+  width: var(--scene-desktop-image-width);
+  height: var(--scene-desktop-image-height);
+  max-width: none;
+  object-fit: fill;
+}
+.song-figma__scene::after {
   content: "";
   position: absolute;
-  top: var(--scene-y);
-  left: var(--scene-x);
-  width: var(--scene-width);
-  height: var(--scene-height);
-  background-image: var(--scene-gradient), var(--song-scene-desktop);
-  background-size: 100% 100%, var(--scene-size);
-  background-position: center, var(--scene-position);
-  background-repeat: no-repeat;
+  inset: 0;
+  background-image: var(--scene-gradient);
 }
 .song-figma__background::after {
   content: "";
@@ -354,10 +356,6 @@
     --button-width: 181;
     --button-height: 30.6;
     --button-font: 16.6135;
-    --scene-width: 248.333333cqw;
-    --scene-height: 359.722222cqw;
-    --scene-x: -72.222222cqw;
-    --scene-y: -12.5cqw;
     --scene-gradient: linear-gradient(to bottom, transparent 43%, rgba(0,0,0,.3) 65%, #000 100%);
     --texture-width: 684;
     --texture-height: 565;
@@ -378,13 +376,19 @@
     --texture-position: 42.54% 91.53%;
   }
   .song-figma[data-scene-crop="left"] {
-    --scene-height: calc(1276 * var(--u));
-    --scene-x: 0px;
-    --scene-y: 0px;
     --scene-gradient: linear-gradient(to bottom, transparent 56.9%, #000 82.1%);
   }
-  .song-figma__background::before {
-    background-image: var(--scene-gradient), var(--song-scene-mobile);
+  .song-figma__scene {
+    top: var(--scene-mobile-y);
+    left: var(--scene-mobile-x);
+    width: var(--scene-mobile-width);
+    height: var(--scene-mobile-height);
+  }
+  .song-figma__scene > img {
+    top: var(--scene-mobile-image-y);
+    left: var(--scene-mobile-image-x);
+    width: var(--scene-mobile-image-width);
+    height: var(--scene-mobile-image-height);
   }
   .song-figma__frame::before { border-image: url('/figma/song/frame/frame-ready-mobile.png') 160 0 fill stretch; }
   .song-figma .site-header { padding: calc(26 * var(--u)) calc(20 * var(--u)) 0; }

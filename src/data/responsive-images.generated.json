@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "layoutHash": "c5bb517d0955c7b135e0354f75a61f6750ccaeaf9d1dcd13bdc2c338069796b5",
+  "artworkHash": "2e714284f834e481dedb7e915113b9501ea0e01fdc29e04179035443171337ca",
+  "sourceHashes": {
+    "/artwork/kalyhanka.webp": "e735da68d08ee5408deffcb8ffa3059be5f627d7e54aa8972e2ab8c274352f53",
+    "/artwork/taverna-dlya-syabrou.webp": "e45ee8140454acd1564a3694fc4466304412f4f7af87e742c1ab4bae4a8c6284",
+    "/artwork/ty-geta-ya.webp": "5aa36c6933d6db5a01011b53f188ed69523af760b94ff240bb3b0b03902dd751",
+    "/artwork/vouchaya-krou.webp": "39da3667d37ba5795eac29ec7cf65b731d54dbcc71879fb0f50f0c124e03928b",
+    "/artwork/zabiary-miane.webp": "c4f5ece73f4df5203976f671a98786a464a6adea5ce712f5047d945788133864",
+    "/artwork/zhahi.webp": "2e5fd49937e4cd9aedf31440f6e52f7ca1eb6e750dac4754f6ba9d4a6e018080",
+    "/figma/about/band.webp": "03a7ce25f21e7f5fd0d1ec3ae7262b944a822649591838b3d15e13f42e2958c8",
+    "/figma/home-v2/book-desktop.webp": "96efd6deab81a515c3b8594becc6d6dfbce9d61264414830cefbafe0389aa43f",
+    "/figma/home-v2/book-mobile.webp": "e5654a61c1c68b995c1cfc9804f87357807e9db42a40b82e0476a647e8af4272",
+    "/figma/home-v2/polaroids-desktop.webp": "f9811964f4b1663a610c5abf8e10cb5d4e637fbff30dbece6783ca9398debe91",
+    "/figma/home-v2/polaroids-mobile.webp": "3f5aebfc899f4e85597fdbfcd8c28eda7e702b886fb5d1db11f596cd00cadc4b",
+    "/figma/song/intro-forest.webp": "64dc6c254cd2a7d86aca7c6940dd1c4fa2a8ea39388eb6bb4022b2429f68ba25",
+    "/figma/song/tsyabe-mala-scene.webp": "cdb34d843e2ac0bc494668b9a04ad5015d2ecfc9954735f7e54bbe025cfd6429",
+    "/figma/tales-v2/art-1.webp": "8c875bd49a31e32c803ddd6a7a52668af3c16238fd40343c36bec6bef3002d7c",
+    "/figma/tales-v2/art-2-desktop.webp": "bd3ee3c30c3911fc802ede192b0a0f417f5d91af03433c3d1a6707c23edb975e",
+    "/figma/tales-v2/art-2-mobile.webp": "5751930f6bac16e2d8f4364e5c7c2fe79c2d082c635c9083d1816d46ab2984ba",
+    "/figma/tales-v2/art-3.webp": "ed32c77f8b3fa82f78f3c2a58de71811e53a5f5f1a974c1be04f243b1d72b90e",
+    "/figma/tales-v2/art-4.webp": "af5e4ddcd0e175fb6af8e9170f7ca082ae50b33bad91fa0f8242f692c8956577",
+    "/figma/tales-v2/book-left.webp": "6ec1a59c43ccd9e7db4b0da6c05a51f6591f093fa0b535b36e61b9ab60c3573c",
+    "/figma/tales-v2/book-right.webp": "fa4826a681231a407c9d4b8d519a5c8510ccfb4cf8a6577b3128b30777e86591",
+    "/figma/tales-v2/finale-desktop.webp": "903747d5bff3f6ad55af26862abdbe9df34839f5cfb1c6da31006b4469604b7c",
+    "/figma/tales-v2/finale-mobile.webp": "fae2d7a13079c85b2b34015c14949311e54d4c3f80ce711b26ce888b3edb8051",
+    "/figma/tales-v2/hero-desktop.webp": "5d1fd35ac04328fa4c1c6223702b246f3c4ba686cacfae8be49e47fe8acec9cb",
+    "/figma/tales-v2/hero-mobile.webp": "93c736b8b1f825adedf2e40ed31e27b87c1eb99c6685ae89d4d0ee6e50398a6f"
+  },
+  "images": {
+    "/artwork/kalyhanka.webp": {
+      "src": "/artwork/kalyhanka.webp",
+      "width": 2100,
+      "height": 3038,
+      "bytes": 337626,
+      "variants": [
+        {
+          "src": "/responsive/kalyhanka-1080w-562f1b589072c6fd.webp",
+          "width": 1080,
+          "height": 1562,
+          "bytes": 293460
+        }
+      ]
+    },
+    "/artwork/taverna-dlya-syabrou.webp": {
+      "src": "/artwork/taverna-dlya-syabrou.webp",
+      "width": 2100,
+      "height": 3038,
+      "bytes": 452320,
+      "variants": []
+    },
+    "/artwork/ty-geta-ya.webp": {
+      "src": "/artwork/ty-geta-ya.webp",
+      "width": 2100,
+      "height": 3038,
+      "bytes": 307970,
+      "variants": []
+    },
+    "/artwork/vouchaya-krou.webp": {
+      "src": "/artwork/vouchaya-krou.webp",
+      "width": 2100,
+      "height": 3038,
+      "bytes": 425900,
+      "variants": []
+    },
+    "/artwork/zabiary-miane.webp": {
+      "src": "/artwork/zabiary-miane.webp",
+      "width": 2100,
+      "height": 3038,
+      "bytes": 390736,
+      "variants": []
+    },
+    "/artwork/zhahi.webp": {
+      "src": "/artwork/zhahi.webp",
+      "width": 2100,
+      "height": 3038,
+      "bytes": 327574,
+      "variants": []
+    },
+    "/figma/about/band.webp": {
+      "src": "/figma/about/band.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 42750,
+      "variants": [
+        {
+          "src": "/responsive/band-480w-16a2341ae021a70b.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 19810
+        }
+      ]
+    },
+    "/figma/home-v2/book-desktop.webp": {
+      "src": "/figma/home-v2/book-desktop.webp",
+      "width": 1356,
+      "height": 637,
+      "bytes": 314732,
+      "variants": [
+        {
+          "src": "/responsive/book-desktop-1080w-e13cdc8c8c7c6eff.webp",
+          "width": 1080,
+          "height": 507,
+          "bytes": 161748
+        }
+      ]
+    },
+    "/figma/home-v2/book-mobile.webp": {
+      "src": "/figma/home-v2/book-mobile.webp",
+      "width": 726,
+      "height": 566,
+      "bytes": 170546,
+      "variants": [
+        {
+          "src": "/responsive/book-mobile-480w-4cfaff2c9f69f39d.webp",
+          "width": 480,
+          "height": 374,
+          "bytes": 108154
+        }
+      ]
+    },
+    "/figma/home-v2/polaroids-desktop.webp": {
+      "src": "/figma/home-v2/polaroids-desktop.webp",
+      "width": 589,
+      "height": 626,
+      "bytes": 132782,
+      "variants": [
+        {
+          "src": "/responsive/polaroids-desktop-480w-ed30f2c0fe51f766.webp",
+          "width": 480,
+          "height": 510,
+          "bytes": 53262
+        }
+      ]
+    },
+    "/figma/home-v2/polaroids-mobile.webp": {
+      "src": "/figma/home-v2/polaroids-mobile.webp",
+      "width": 672,
+      "height": 714,
+      "bytes": 167758,
+      "variants": [
+        {
+          "src": "/responsive/polaroids-mobile-480w-679c13273a56943b.webp",
+          "width": 480,
+          "height": 510,
+          "bytes": 54222
+        }
+      ]
+    },
+    "/figma/song/intro-forest.webp": {
+      "src": "/figma/song/intro-forest.webp",
+      "width": 1920,
+      "height": 1372,
+      "bytes": 576768,
+      "variants": [
+        {
+          "src": "/responsive/intro-forest-1440w-ee9606c46cd9732e.webp",
+          "width": 1440,
+          "height": 1029,
+          "bytes": 339990
+        }
+      ]
+    },
+    "/figma/song/tsyabe-mala-scene.webp": {
+      "src": "/figma/song/tsyabe-mala-scene.webp",
+      "width": 1327,
+      "height": 1920,
+      "bytes": 479152,
+      "variants": [
+        {
+          "src": "/responsive/tsyabe-mala-scene-768w-4c91ca4687bfc8f5.webp",
+          "width": 768,
+          "height": 1111,
+          "bytes": 202958
+        },
+        {
+          "src": "/responsive/tsyabe-mala-scene-1080w-a5b5d180653e1ad2.webp",
+          "width": 1080,
+          "height": 1563,
+          "bytes": 320648
+        }
+      ]
+    },
+    "/figma/tales-v2/art-1.webp": {
+      "src": "/figma/tales-v2/art-1.webp",
+      "width": 434,
+      "height": 644,
+      "bytes": 63412,
+      "variants": []
+    },
+    "/figma/tales-v2/art-2-desktop.webp": {
+      "src": "/figma/tales-v2/art-2-desktop.webp",
+      "width": 350,
+      "height": 472,
+      "bytes": 36844,
+      "variants": []
+    },
+    "/figma/tales-v2/art-2-mobile.webp": {
+      "src": "/figma/tales-v2/art-2-mobile.webp",
+      "width": 628,
+      "height": 472,
+      "bytes": 60552,
+      "variants": [
+        {
+          "src": "/responsive/art-2-mobile-480w-749c152a6a506301.webp",
+          "width": 480,
+          "height": 361,
+          "bytes": 51784
+        }
+      ]
+    },
+    "/figma/tales-v2/art-3.webp": {
+      "src": "/figma/tales-v2/art-3.webp",
+      "width": 808,
+      "height": 812,
+      "bytes": 118738,
+      "variants": [
+        {
+          "src": "/responsive/art-3-480w-d8687d28de8d1acd.webp",
+          "width": 480,
+          "height": 482,
+          "bytes": 68142
+        }
+      ]
+    },
+    "/figma/tales-v2/art-4.webp": {
+      "src": "/figma/tales-v2/art-4.webp",
+      "width": 466,
+      "height": 546,
+      "bytes": 46374,
+      "variants": []
+    },
+    "/figma/tales-v2/book-left.webp": {
+      "src": "/figma/tales-v2/book-left.webp",
+      "width": 432,
+      "height": 618,
+      "bytes": 63588,
+      "variants": []
+    },
+    "/figma/tales-v2/book-right.webp": {
+      "src": "/figma/tales-v2/book-right.webp",
+      "width": 432,
+      "height": 618,
+      "bytes": 46262,
+      "variants": []
+    },
+    "/figma/tales-v2/finale-desktop.webp": {
+      "src": "/figma/tales-v2/finale-desktop.webp",
+      "width": 1409,
+      "height": 515,
+      "bytes": 122772,
+      "variants": [
+        {
+          "src": "/responsive/finale-desktop-480w-80920f5bfef48a35.webp",
+          "width": 480,
+          "height": 175,
+          "bytes": 27888
+        },
+        {
+          "src": "/responsive/finale-desktop-768w-961fe1f43e968f2f.webp",
+          "width": 768,
+          "height": 281,
+          "bytes": 62284
+        },
+        {
+          "src": "/responsive/finale-desktop-1080w-2ff68d4a76e53701.webp",
+          "width": 1080,
+          "height": 395,
+          "bytes": 105192
+        }
+      ]
+    },
+    "/figma/tales-v2/finale-mobile.webp": {
+      "src": "/figma/tales-v2/finale-mobile.webp",
+      "width": 718,
+      "height": 1280,
+      "bytes": 186156,
+      "variants": [
+        {
+          "src": "/responsive/finale-mobile-480w-b0d539baf2250de0.webp",
+          "width": 480,
+          "height": 856,
+          "bytes": 118824
+        }
+      ]
+    },
+    "/figma/tales-v2/hero-desktop.webp": {
+      "src": "/figma/tales-v2/hero-desktop.webp",
+      "width": 1672,
+      "height": 922,
+      "bytes": 297966,
+      "variants": [
+        {
+          "src": "/responsive/hero-desktop-1080w-9dd43b76f53d6b19.webp",
+          "width": 1080,
+          "height": 596,
+          "bytes": 247902
+        }
+      ]
+    },
+    "/figma/tales-v2/hero-mobile.webp": {
+      "src": "/figma/tales-v2/hero-mobile.webp",
+      "width": 720,
+      "height": 700,
+      "bytes": 154728,
+      "variants": [
+        {
+          "src": "/responsive/hero-mobile-480w-793084845302d62e.webp",
+          "width": 480,
+          "height": 467,
+          "bytes": 132248
+        }
+      ]
+    }
+  },
+  "songMobile": {
+    "intro": {
+      "original": "/figma/song/intro-forest.webp",
+      "layout": "default",
+      "crop": {
+        "x": 614,
+        "y": 215,
+        "width": 492,
+        "height": 1032,
+        "sourceWidth": 1920,
+        "sourceHeight": 1372
+      },
+      "image": {
+        "src": "/responsive/intro-forest-mobile-crop-492w-c49ba3a0b73be759.webp",
+        "width": 492,
+        "height": 1032,
+        "bytes": 130356,
+        "variants": []
+      }
+    },
+    "zabiary-miane": {
+      "original": "/artwork/zabiary-miane.webp",
+      "layout": "default",
+      "crop": {
+        "x": 672,
+        "y": 481,
+        "width": 538,
+        "height": 2274,
+        "sourceWidth": 2100,
+        "sourceHeight": 3038
+      },
+      "image": {
+        "src": "/responsive/zabiary-miane-mobile-crop-538w-69a2739f453060a2.webp",
+        "width": 538,
+        "height": 2274,
+        "bytes": 123522,
+        "variants": [
+          {
+            "src": "/responsive/zabiary-miane-mobile-crop-480w-d7049be9b847e81e.webp",
+            "width": 480,
+            "height": 2029,
+            "bytes": 107046
+          }
+        ]
+      }
+    },
+    "taverna-dlya-syabrou": {
+      "original": "/artwork/taverna-dlya-syabrou.webp",
+      "layout": "default",
+      "crop": {
+        "x": 672,
+        "y": 481,
+        "width": 538,
+        "height": 2274,
+        "sourceWidth": 2100,
+        "sourceHeight": 3038
+      },
+      "image": {
+        "src": "/responsive/taverna-dlya-syabrou-mobile-crop-538w-2a490fd627ce25fd.webp",
+        "width": 538,
+        "height": 2274,
+        "bytes": 132236,
+        "variants": []
+      }
+    },
+    "kalyhanka": {
+      "original": "/artwork/kalyhanka.webp",
+      "layout": "default",
+      "crop": {
+        "x": 672,
+        "y": 481,
+        "width": 538,
+        "height": 2274,
+        "sourceWidth": 2100,
+        "sourceHeight": 3038
+      },
+      "image": {
+        "src": "/responsive/kalyhanka-mobile-crop-538w-d87611e9d3819a27.webp",
+        "width": 538,
+        "height": 2274,
+        "bytes": 120452,
+        "variants": [
+          {
+            "src": "/responsive/kalyhanka-mobile-crop-480w-d06927d26821699e.webp",
+            "width": 480,
+            "height": 2029,
+            "bytes": 104746
+          }
+        ]
+      }
+    },
+    "tsyabe-mala": {
+      "original": "/figma/song/tsyabe-mala-scene.webp",
+      "layout": "left",
+      "crop": {
+        "x": 0,
+        "y": 469,
+        "width": 335,
+        "height": 1182,
+        "sourceWidth": 1327,
+        "sourceHeight": 1920
+      },
+      "image": {
+        "src": "/responsive/tsyabe-mala-scene-mobile-crop-335w-4311c21df429da7a.webp",
+        "width": 335,
+        "height": 1182,
+        "bytes": 95478,
+        "variants": []
+      }
+    },
+    "vouchaya-krou": {
+      "original": "/artwork/vouchaya-krou.webp",
+      "layout": "default",
+      "crop": {
+        "x": 672,
+        "y": 481,
+        "width": 538,
+        "height": 2274,
+        "sourceWidth": 2100,
+        "sourceHeight": 3038
+      },
+      "image": {
+        "src": "/responsive/vouchaya-krou-mobile-crop-538w-91fab9ff86fcac59.webp",
+        "width": 538,
+        "height": 2274,
+        "bytes": 129444,
+        "variants": []
+      }
+    },
+    "zhahi": {
+      "original": "/artwork/zhahi.webp",
+      "layout": "default",
+      "crop": {
+        "x": 672,
+        "y": 481,
+        "width": 538,
+        "height": 2274,
+        "sourceWidth": 2100,
+        "sourceHeight": 3038
+      },
+      "image": {
+        "src": "/responsive/zhahi-mobile-crop-538w-97f1a90c4184e8d8.webp",
+        "width": 538,
+        "height": 2274,
+        "bytes": 132312,
+        "variants": []
+      }
+    },
+    "ty-geta-ya": {
+      "original": "/artwork/ty-geta-ya.webp",
+      "layout": "default",
+      "crop": {
+        "x": 672,
+        "y": 481,
+        "width": 538,
+        "height": 2274,
+        "sourceWidth": 2100,
+        "sourceHeight": 3038
+      },
+      "image": {
+        "src": "/responsive/ty-geta-ya-mobile-crop-538w-f1c1180d0532cc79.webp",
+        "width": 538,
+        "height": 2274,
+        "bytes": 119018,
+        "variants": []
+      }
+    }
+  }
+}

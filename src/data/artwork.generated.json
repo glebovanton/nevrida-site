@@ -3,7 +3,7 @@
     "headerLogo": "/brand/monogram.svg",
     "footerLogo": "/brand/wordmark.svg"
   },
-  "intro": { "desktop": "/artwork/intro.webp" },
+  "intro": { "desktop": "/figma/song/intro-forest.webp" },
   "zabiary-miane": { "desktop": "/artwork/zabiary-miane.webp" },
   "taverna-dlya-syabrou": { "desktop": "/artwork/taverna-dlya-syabrou.webp" },
   "kalyhanka": { "desktop": "/artwork/kalyhanka.webp" },

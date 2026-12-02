@@ -1,0 +1,10 @@
+{
+  "default": {
+    "desktop": { "canvas": 1440, "maxCanvas": 1440, "x": 0, "y": 0, "width": 1440, "height": 1276, "scaleX": 1.59977, "scaleY": 1.29415, "positionX": 0.3743, "positionY": 0.5843 },
+    "mobile": { "canvas": 360, "maxCanvas": 520, "x": -260, "y": -45, "width": 894, "height": 1295, "scaleX": 1.59977, "scaleY": 1.29415, "positionX": 0.3743, "positionY": 0.5843 }
+  },
+  "left": {
+    "desktop": { "canvas": 1440, "maxCanvas": 1440, "x": 0, "y": 0, "width": 1444, "height": 1276, "scaleX": 1, "scaleY": 1.637047, "positionX": 0, "positionY": 0.633838 },
+    "mobile": { "canvas": 360, "maxCanvas": 520, "x": 0, "y": 0, "width": 1444, "height": 1276, "scaleX": 1, "scaleY": 1.637047, "positionX": 0, "positionY": 0.633838 }
+  }
+}

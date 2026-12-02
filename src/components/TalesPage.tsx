@@ -7,24 +7,29 @@ import { release } from "@/data/streaming";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowUpRight } from "./ArrowUpRight";
+import { ResponsivePicture } from "./ResponsivePicture";
 import styles from "./TalesPage.module.scss";
 
 const art = "/figma/tales-v2";
-const mobileMedia = "(max-width: 899px)";
 
 type TalesCopy = (typeof pages)[Locale]["tales"];
+
+// Displayed widths at the 1440px / 360px reference canvases. Use the
+// existing art-directed source paths, not a crop of the desktop artwork.
+const mobileWidths: Record<string, number> = {
+  "hero-desktop": 360, "art-1": 204, "art-2-desktop": 314, "art-3": 360,
+  "art-4": 233, "book-left": 158, "book-right": 158, "finale-desktop": 360,
+};
 
 function Illustration({ name, mobile, width, height, className, alt = "", priority = false }: {
   name: string; mobile?: string; width: number; height: number; className?: string; alt?: string; priority?: boolean;
 }) {
-  return (
-    <picture className={className}>
-      {mobile && <source media={mobileMedia} srcSet={`${art}/${mobile}.webp`} />}
-      <img src={`${art}/${name}.webp`} alt={alt} width={width} height={height}
-        loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined}
-        decoding="async" draggable="false" />
-    </picture>
-  );
+  const desktopWidth = name.startsWith("book-") ? 214 : width;
+  const mobileWidth = mobileWidths[name] ?? width;
+  return <ResponsivePicture src={`${art}/${name}.webp`} mobile={mobile ? `${art}/${mobile}.webp` : undefined}
+    className={className} alt={alt} width={width} height={height} priority={priority}
+    sizes={`min(${desktopWidth / 1440 * 100}vw, ${desktopWidth}px)`}
+    mobileSizes={`min(${mobileWidth / 360 * 100}vw, ${Math.ceil(mobileWidth / 360 * 600)}px)`} />;
 }
 
 function Bookmark({ song, locale, label }: { song: Song; locale: Locale; label: string }) {
