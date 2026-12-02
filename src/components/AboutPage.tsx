@@ -16,7 +16,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <h1>{band.title}</h1>
           {band.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <img className="about-main__band" src="/legacy/home/band.webp" alt={band.title} width={640} height={424} />
+        <img className="about-main__band" src="/figma/about/band.webp" alt={band.title} width={640} height={424} />
         <StreamingLinks heading={band.streams} />
       </main>
       <SiteFooter locale={locale} />
