@@ -2,7 +2,7 @@
    (1440 and 360). The frame geometry comes from frame-ready, not CSS ellipses. */
 @font-face {
   font-family: "Song Columbina AltCap";
-  src: url("/fonts/columbina-altcap.woff2") format("woff2"),
+  src: url("/fonts/columbinaaltcap.woff2") format("woff2"),
        url("/fonts/columbinaaltcap.ttf") format("truetype");
   font-style: normal;
   font-weight: 500;
