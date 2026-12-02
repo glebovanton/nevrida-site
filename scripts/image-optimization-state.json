@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "files": {
+    "public/figma/song/intro-forest.webp": {
+      "sourceHash": "e5c5b423c24b3f186c9bec5363ca036ea4b1108e091d6831db38b55146905933",
+      "outputHash": "64dc6c254cd2a7d86aca7c6940dd1c4fa2a8ea39388eb6bb4022b2429f68ba25",
+      "quality": 95,
+      "lossless": false,
+      "maxEdge": 1920
+    },
+    "public/figma/song/tsyabe-mala-scene.webp": {
+      "sourceHash": "fa6c041f53dff05533c802e5df8ff9a9ad817165be58442cf6781b6410cbea88",
+      "outputHash": "cdb34d843e2ac0bc494668b9a04ad5015d2ecfc9954735f7e54bbe025cfd6429",
+      "quality": 95,
+      "lossless": false,
+      "maxEdge": 1920
+    },
+    "public/figma/tales-v2/hero-desktop.webp": {
+      "sourceHash": "3d1344acf017bcd4595a2ed1d52b0312327de9973e8ea383090723c06d4228ad",
+      "outputHash": "5d1fd35ac04328fa4c1c6223702b246f3c4ba686cacfae8be49e47fe8acec9cb",
+      "quality": 85,
+      "lossless": false,
+      "maxEdge": 1920
+    }
+  }
+}
