@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "node scripts/serve-static.mjs",
     "check:content": "node scripts/check-content.mjs",
-    "verify": "npm run check:content && tsc --noEmit && npm run build"
+    "verify": "npm run check:content && tsc --noEmit && npm run build",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "optimize:images:85": "npm run optimize:images -- --quality=85",
+    "optimize:images:lossless": "npm run optimize:images -- --lossless"
   },
   "dependencies": {
     "next": "^16.0.0",
@@ -19,6 +22,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "sass": "^1.108.2",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.0"
   },
   "engines": {
