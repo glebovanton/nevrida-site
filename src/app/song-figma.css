@@ -34,6 +34,13 @@
   --button-width: 251;
   --button-height: 35;
   --button-font: 19;
+  /* Song-specific image geometry comes from song-scene-layout.json. */
+  --scene-width: var(--scene-desktop-width);
+  --scene-height: var(--scene-desktop-height);
+  --scene-x: var(--scene-desktop-x);
+  --scene-y: var(--scene-desktop-y);
+  --scene-size: var(--scene-desktop-size);
+  --scene-position: var(--scene-desktop-position);
   --scene-gradient: linear-gradient(to bottom, transparent 50.55%, #000 100%);
   --texture-width: 1617;
   --texture-height: 1306;
@@ -68,32 +75,17 @@
   pointer-events: none;
   background: #000;
 }
-/* Original Figma geometry is shared by the renderer and the offline
-   generator. The gradient and texture remain separate, unchanged layers. */
-.song-figma__scene {
-  position: absolute;
-  display: block;
-  top: var(--scene-desktop-y);
-  left: var(--scene-desktop-x);
-  width: var(--scene-desktop-width);
-  height: var(--scene-desktop-height);
-  overflow: hidden;
-}
-.song-figma__scene > img {
-  position: absolute;
-  display: block;
-  top: var(--scene-desktop-image-y);
-  left: var(--scene-desktop-image-x);
-  width: var(--scene-desktop-image-width);
-  height: var(--scene-desktop-image-height);
-  max-width: none;
-  object-fit: fill;
-}
-.song-figma__scene::after {
+.song-figma__background::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: var(--scene-gradient);
+  top: var(--scene-y);
+  left: var(--scene-x);
+  width: var(--scene-width);
+  height: var(--scene-height);
+  background-image: var(--scene-gradient), var(--song-scene-desktop);
+  background-size: 100% 100%, var(--scene-size);
+  background-position: center, var(--scene-position);
+  background-repeat: no-repeat;
 }
 .song-figma__background::after {
   content: "";
@@ -356,7 +348,17 @@
     --button-width: 181;
     --button-height: 30.6;
     --button-font: 16.6135;
-    --scene-gradient: linear-gradient(to bottom, transparent 43%, rgba(0,0,0,.3) 65%, #000 100%);
+    --scene-width: var(--scene-mobile-width);
+    --scene-height: var(--scene-mobile-height);
+    --scene-x: var(--scene-mobile-x);
+    --scene-y: var(--scene-mobile-y);
+    --scene-size: var(--scene-mobile-size);
+    --scene-position: var(--scene-mobile-position);
+    /* The Figma fade is fixed in page coordinates, not image coordinates.
+       All eight mobile frames use the same gradient: y=726 to y=1047. */
+    --scene-gradient: linear-gradient(to bottom,
+      transparent calc(726 * var(--u) - var(--scene-y)),
+      #000 calc(1047 * var(--u) - var(--scene-y)));
     --texture-width: 684;
     --texture-height: 565;
     --texture-x: -96;
@@ -375,20 +377,8 @@
     --texture-size: 108.157% 105.633%;
     --texture-position: 42.54% 91.53%;
   }
-  .song-figma[data-scene-crop="left"] {
-    --scene-gradient: linear-gradient(to bottom, transparent 56.9%, #000 82.1%);
-  }
-  .song-figma__scene {
-    top: var(--scene-mobile-y);
-    left: var(--scene-mobile-x);
-    width: var(--scene-mobile-width);
-    height: var(--scene-mobile-height);
-  }
-  .song-figma__scene > img {
-    top: var(--scene-mobile-image-y);
-    left: var(--scene-mobile-image-x);
-    width: var(--scene-mobile-image-width);
-    height: var(--scene-mobile-image-height);
+  .song-figma__background::before {
+    background-image: var(--scene-gradient), var(--song-scene-mobile);
   }
   .song-figma__frame::before { border-image: url('/figma/song/frame/frame-ready-mobile.png') 160 0 fill stretch; }
   .song-figma .site-header { padding: calc(26 * var(--u)) calc(20 * var(--u)) 0; }

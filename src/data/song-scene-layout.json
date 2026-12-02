@@ -1,10 +1,178 @@
 {
-  "default": {
-    "desktop": { "canvas": 1440, "maxCanvas": 1440, "x": 0, "y": 0, "width": 1440, "height": 1276, "scaleX": 1.59977, "scaleY": 1.29415, "positionX": 0.3743, "positionY": 0.5843 },
-    "mobile": { "canvas": 360, "maxCanvas": 520, "x": -260, "y": -45, "width": 894, "height": 1295, "scaleX": 1.59977, "scaleY": 1.29415, "positionX": 0.3743, "positionY": 0.5843 }
+  "intro": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": -324.252045,
+      "imageY": -219.184065,
+      "imageWidth": 2310.066238,
+      "imageHeight": 1651.336453
+    },
+    "mobile": {
+      "x": -260,
+      "y": -45,
+      "width": 894,
+      "height": 1295,
+      "imageX": -200.748842,
+      "imageY": -222.447777,
+      "imageWidth": 1430.193363,
+      "imageHeight": 1675.925319
+    }
   },
-  "left": {
-    "desktop": { "canvas": 1440, "maxCanvas": 1440, "x": 0, "y": 0, "width": 1444, "height": 1276, "scaleX": 1, "scaleY": 1.637047, "positionX": 0, "positionY": 0.633838 },
-    "mobile": { "canvas": 360, "maxCanvas": 520, "x": 0, "y": 0, "width": 1444, "height": 1276, "scaleX": 1, "scaleY": 1.637047, "positionX": 0, "positionY": 0.633838 }
+  "zabiary-miane": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": -0.043838,
+      "imageY": 0.0,
+      "imageWidth": 1444.08771,
+      "imageHeight": 2089.000029
+    },
+    "mobile": {
+      "x": -260,
+      "y": -45,
+      "width": 894,
+      "height": 1295,
+      "imageX": -0.027141,
+      "imageY": 0.0,
+      "imageWidth": 894.054302,
+      "imageHeight": 1294.037718
+    }
+  },
+  "taverna-dlya-syabrou": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": 0.0,
+      "imageY": -406.436584,
+      "imageWidth": 1444.0,
+      "imageHeight": 2088.873169
+    },
+    "mobile": {
+      "x": -260,
+      "y": -45,
+      "width": 894,
+      "height": 1295,
+      "imageX": -0.604964,
+      "imageY": 0.0,
+      "imageWidth": 895.209928,
+      "imageHeight": 1295.0
+    }
+  },
+  "kalyhanka": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": 0.0,
+      "imageY": -635.835329,
+      "imageWidth": 1444.0,
+      "imageHeight": 2088.873244
+    },
+    "mobile": {
+      "x": -260,
+      "y": -45,
+      "width": 894,
+      "height": 1295,
+      "imageX": -182.583211,
+      "imageY": -426.88363,
+      "imageWidth": 1056.396688,
+      "imageHeight": 1528.170901
+    }
+  },
+  "tsyabe-mala": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": 0.0,
+      "imageY": -515.229727,
+      "imageWidth": 1444.0,
+      "imageHeight": 2088.873244
+    },
+    "mobile": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": 0.0,
+      "imageY": -515.229727,
+      "imageWidth": 1444.0,
+      "imageHeight": 2088.873244
+    }
+  },
+  "vouchaya-krou": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": -0.043838,
+      "imageY": -582.186304,
+      "imageWidth": 1444.08771,
+      "imageHeight": 2089.000029
+    },
+    "mobile": {
+      "x": -330,
+      "y": 0,
+      "width": 1303,
+      "height": 1152,
+      "imageX": -218.105278,
+      "imageY": -556.464416,
+      "imageWidth": 1303.079145,
+      "imageHeight": 1885.993757
+    }
+  },
+  "zhahi": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": -0.043838,
+      "imageY": -696.190048,
+      "imageWidth": 1444.08771,
+      "imageHeight": 2089.000029
+    },
+    "mobile": {
+      "x": -330,
+      "y": 0,
+      "width": 1303,
+      "height": 1152,
+      "imageX": 152.571169,
+      "imageY": -483.780981,
+      "imageWidth": 1032.878994,
+      "imageHeight": 1494.923358
+    }
+  },
+  "ty-geta-ya": {
+    "desktop": {
+      "x": 0,
+      "y": 0,
+      "width": 1444,
+      "height": 1276,
+      "imageX": -0.043838,
+      "imageY": -696.190048,
+      "imageWidth": 1444.08771,
+      "imageHeight": 2089.000029
+    },
+    "mobile": {
+      "x": -361,
+      "y": -339,
+      "width": 1097,
+      "height": 1589,
+      "imageX": -19.399547,
+      "imageY": -250.794119,
+      "imageWidth": 1098.446746,
+      "imageHeight": 1589.0
+    }
   }
 }
