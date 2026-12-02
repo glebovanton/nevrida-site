@@ -226,7 +226,18 @@ $mobile: 899px;
 }
 .page[data-locale="en"] .genre { font-size: 5.7cqw; }
 .page[data-locale="en"] .sloganHand { font-size: 6.7cqw; }
-.page[data-locale="en"] { --slogan-first-x: 14.5cqw; --slogan-first-w: 13cqw; --slogan-second-x: 17cqw; --slogan-second-w: 25cqw; }
+/* EN has no Figma text outlines: align its live words to the same ring.
+   Keep the ring geometry and the RU/BE reference positions unchanged. */
+.page[data-locale="en"] {
+  --stroke-x: 12cqw;
+  --stroke-y: 5.2cqw;
+  --slogan-first-w: 13cqw;
+  --slogan-first-x: calc(var(--stroke-x) + .6cqw);
+  --slogan-first-y: calc(var(--stroke-y) + 2.15cqw);
+  --slogan-second-w: 25cqw;
+  --slogan-second-x: var(--slogan-first-x);
+  --slogan-second-y: calc(var(--stroke-y) + 2.85cqw);
+}
 /* Designer's optical tracking: only the word “гурт”; 8% desktop / 11% mobile. */
 .page[data-locale="be"] .genre .handSecond { letter-spacing: .08em; }
 @media (max-width: $mobile) {
@@ -273,20 +284,17 @@ $mobile: 899px;
   .page[data-locale="en"] .genre { font-size: 12cqw; }
   .page[data-locale="en"] .sloganHand { font-size: 10.6cqw; }
   .page[data-locale="en"] {
-    --stroke-x: 24cqw;
-    --slogan-first-x: 25.5cqw; --slogan-first-y: 10.7cqw; --slogan-first-w: 19cqw;
-    --slogan-second-x: 28cqw; --slogan-second-y: 18cqw; --slogan-second-w: 49cqw;
+    --stroke-x: 15cqw;
+    --stroke-y: 12.72175cqw;
+    --slogan-first-w: 19cqw;
+    --slogan-first-x: calc(var(--stroke-x) + 4.3cqw);
+    --slogan-first-y: calc(var(--stroke-y) + 7cqw);
+    --slogan-second-w: 49cqw;
+    --slogan-second-x: calc(var(--stroke-x) + 9.5cqw);
+    --slogan-second-y: calc(var(--stroke-y) + 6.35cqw);
   }
   .page[data-locale="be"] .genre .handSecond { letter-spacing: .11em; }
 }
 
 /* The RU mobile frame contains an intentional line break at this phrase. */
 @media (max-width: 420px) { .mobileBioBreak { display: block; } }
-
-@media (min-width: 900px) {
-  .page[data-locale="en"] {
-    --slogan-first-x: 17cqw;
-    --slogan-first-y: 6.7cqw;
-    --stroke-y: 5.2cqw;
-  }
-}
