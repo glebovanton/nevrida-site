@@ -55,7 +55,9 @@ export function applyAnalyticsConsent(consent: AnalyticsConsent | null) {
   if (window.location.origin !== site.url) return;
 
   const w = window as AnalyticsWindow;
-  const granted = consent === "granted";
+  // const granted = consent === "granted";
+  // test
+  const granted = consent !== "denied";
   const wasDisabled = w[disableKey];
   w[disableKey] = !granted;
   const script = document.getElementById(scriptId);
