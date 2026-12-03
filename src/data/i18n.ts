@@ -7,7 +7,7 @@ export const languageLabels: Record<Locale, string> = { be: "BE", ru: "RU", en: 
 export const messages = {
   be: {
     navigation: { tales: "казкі Неўрыды", about: "пра нас", rider: "райдар", contacts: "кантакты" },
-    music: { heading: "Слухаць песню", other: "астатняе", pending: "Спасылка хутка з’явіцца" },
+    music: { heading: "Слухаць песню", other: "астатняе", album: "увесь альбом", pending: "Спасылка хутка з’явіцца" },
     lyrics: { show: "тэкст песні", hide: "схаваць тэкст" },
     footer: { contacts: "Кантакты", socials: "Сацсеткі", copyright: "© Nevrida" },
     accessibility: { home: "Nevrida — галоўная", menu: "Адкрыць меню", languages: "Выбраць мову", number: "Нумар", skip: "Да асноўнага зместу" },
@@ -16,7 +16,7 @@ export const messages = {
   },
   ru: {
     navigation: { tales: "сказки Невриды", about: "о нас", rider: "райдер", contacts: "контакты" },
-    music: { heading: "Слушать песню", other: "остальное", pending: "Ссылка появится позже" },
+    music: { heading: "Слушать песню", other: "остальное", album: "весь альбом", pending: "Ссылка появится позже" },
     lyrics: { show: "текст песни", hide: "скрыть текст" },
     footer: { contacts: "Контакты", socials: "Соц. сети", copyright: "© Nevrida" },
     accessibility: { home: "Nevrida — главная", menu: "Открыть меню", languages: "Выбрать язык", number: "Номер", skip: "К основному содержимому" },
@@ -25,7 +25,7 @@ export const messages = {
   },
   en: {
     navigation: { tales: "Nevrida tales", about: "about", rider: "rider", contacts: "contacts" },
-    music: { heading: "Listen to the song", other: "more", pending: "Link coming soon" },
+    music: { heading: "Listen to the song", other: "more", album: "full album", pending: "Link coming soon" },
     lyrics: { show: "song lyrics", hide: "hide lyrics" },
     footer: { contacts: "Contacts", socials: "Social media", copyright: "© Nevrida" },
     accessibility: { home: "Nevrida — home", menu: "Open menu", languages: "Choose language", number: "Track number", skip: "Skip to content" },

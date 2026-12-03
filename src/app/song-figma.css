@@ -229,9 +229,9 @@
 }
 .song-figma__music-icon {
   display: block;
-  width: calc(56.56 * var(--u));
+  width: calc(var(--music-icon-width) * var(--u));
   aspect-ratio: 1;
-  background: url('/figma/song/music-icons-ready.svg') var(--icon-position) 0 / 1324.2574% 144.9788% no-repeat;
+  background: url('/figma/song/music-icons-release.svg') var(--icon-position) 0 / var(--music-sprite-size) no-repeat;
 }
 .song-figma__music-label {
   color: #858585;

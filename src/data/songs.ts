@@ -4,6 +4,7 @@ import { release } from "./streaming";
 export const platforms = [
   "yandexMusic",
   "appleMusic",
+  "mtsMusic",
   "spotify",
   "vkMusic",
   "itunes",
