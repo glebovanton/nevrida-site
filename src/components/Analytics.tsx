@@ -79,8 +79,8 @@ export function Analytics({ locale }: { locale: Locale }) {
       <p className={styles.description}>{t.description}</p>
       <a className={styles.details} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t.details}</a>
       <div className={styles.actions}>
-        <button type="button" onClick={() => choose("denied")}>{t.decline}</button>
         <button type="button" onClick={() => choose("granted")}>{t.accept}</button>
+        <button type="button" onClick={() => choose("denied")}>{t.decline}</button>
       </div>
     </section>
   );
