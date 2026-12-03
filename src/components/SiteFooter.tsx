@@ -1,4 +1,5 @@
 import { Brand } from "./Brand";
+import { AnalyticsSettings } from "./Analytics";
 import { ArrowUpRight } from "./ArrowUpRight";
 import { messages, type Locale } from "@/data/i18n";
 import { site } from "@/data/site";
@@ -21,7 +22,7 @@ export function SiteFooter({ locale, figmaAssets = false }: { locale: Locale; fi
           ) : <span key={social.label} className="site-footer__pending">{social.label}</span>)}
         </div>
       </div>
-      <div className="site-footer__bottom">{t.copyright}</div>
+      <div className="site-footer__bottom">{t.copyright}<AnalyticsSettings locale={locale} /></div>
     </footer>
   );
 }

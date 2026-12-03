@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { defaultLocale, isLocale, pathFor, type Locale } from "@/data/i18n";
 import { SiteHeader } from "./SiteHeader";
+import { Analytics } from "./Analytics";
 import { SiteFooter } from "./SiteFooter";
 import styles from "./NotFoundPage.module.scss";
 
@@ -55,6 +56,7 @@ export function NotFoundPage() {
         </main>
         <SiteFooter locale={locale} figmaAssets />
       </div>
+      <Analytics locale={locale} />
     </div>
   );
 }
