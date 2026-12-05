@@ -17,22 +17,21 @@ const WIDTHS = [480, 768, 1080, 1440, 1920];
 const MIN_SAVINGS = .12;
 const MIN_PSNR = 38;
 const MIN_SSIM = .985;
-const VERSION = 1;
+const VERSION = 2;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 const kib = n => `${(n / 1024).toFixed(1)} KiB`;
 const fail = message => { throw new Error(message); };
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
-// Explicit role allowlist. Scene paths come from the same data as SongPage.
-const otherArt = [
+// Only images actually consumed by ResponsivePicture / AboutPage.
+// SongPage uses its original Figma CSS backgrounds; never crop them here.
+const sources = [
   ...['book', 'polaroids'].flatMap(name => ['desktop', 'mobile'].map(mode => `/figma/home-v2/${name}-${mode}.webp`)),
   ...['hero-desktop', 'hero-mobile', 'art-1', 'art-2-desktop', 'art-2-mobile', 'art-3', 'art-4', 'book-left', 'book-right', 'finale-desktop', 'finale-mobile'].map(name => `/figma/tales-v2/${name}.webp`),
   '/figma/about/band.webp',
-];
-const validSource = src => /^\/artwork\/[a-z0-9-]+\.webp$/.test(src)
-  || /^\/figma\/song\/(?:intro-forest|tsyabe-mala-scene)\.webp$/.test(src)
-  || otherArt.includes(src);
+].sort();
+const validSource = src => sources.includes(src);
 const local = src => path.join(PUBLIC, src.slice(1));
 const sourceInfo = new Map();
 const generated = new Map();
@@ -81,17 +80,16 @@ function qualityMetrics(a, b, width, height) {
   return psnr >= MIN_PSNR && ssim >= MIN_SSIM ? { psnr: +psnr.toFixed(2), ssim: +ssim.toFixed(5) } : null;
 }
 
-function pipeline(source, crop, width) {
+function pipeline(source, width) {
   let image = sharp(source.bytes);
-  if (crop) image = image.extract({ left: crop.x, top: crop.y, width: crop.width, height: crop.height });
-  if (width < (crop?.width ?? source.meta.width)) image = image.resize({ width, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 });
+  if (width < source.meta.width) image = image.resize({ width, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 });
   return image;
 }
 
-async function candidate(source, crop, width, quality, maxBytes) {
-  const ref = await pipeline(source, crop, width).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+async function candidate(source, width, quality, maxBytes) {
+  const ref = await pipeline(source, width).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (const q of [...new Set([quality, Math.min(quality+5, 100), Math.min(quality+10, 100)])]) {
-    const encoder = pipeline(source, crop, width);
+    const encoder = pipeline(source, width);
     if (source.meta.icc) encoder.keepIccProfile();
     const bytes = await encoder.webp({ quality:q, effort:6, alphaQuality:100, smartSubsample:true }).toBuffer();
     if (bytes.length > maxBytes) return null;
@@ -102,7 +100,7 @@ async function candidate(source, crop, width, quality, maxBytes) {
     const metrics = qualityMetrics(ref.data, decoded, meta.width, meta.height);
     if (!metrics) continue;
     const hash = sha(bytes);
-    const src = `/responsive/${path.basename(source.src, '.webp')}-${crop ? 'mobile-crop-' : ''}${meta.width}w-${hash.slice(0,16)}.webp`;
+    const src = `/responsive/${path.basename(source.src, '.webp')}-${meta.width}w-${hash.slice(0,16)}.webp`;
     return { image: { src, width:meta.width, height:meta.height, bytes:bytes.length }, bytes, metrics, quality:q };
   }
   return null;
@@ -113,43 +111,19 @@ function retain(result) {
   return result.image;
 }
 
-async function makeSet(source, quality, crop, minimumWidth = 0) {
-  const original = { src: source.src, width: source.meta.width, height:source.meta.height, bytes:source.bytes.length };
-  let largest = original;
-  if (crop) {
-    // Keep the full visible source resolution for high-DPR phones. Only the
-    // invisible off-canvas pixels are discarded; no new visible crop.
-    const result = await candidate(source, crop, crop.width, quality, source.bytes.length * (1-MIN_SAVINGS));
-    if (!result) return null;
-    largest = retain(result);
-  }
+async function makeSet(source, quality) {
+  const original = { src: source.src, width: source.meta.width, height: source.meta.height, bytes: source.bytes.length };
   const variants = [];
-  let budget = largest.bytes * (1-MIN_SAVINGS);
-  // Descending widths, so every retained smaller candidate actually saves
-  // bytes over the next larger one. Never upscale or keep dominated variants.
+  let budget = original.bytes * (1-MIN_SAVINGS);
+  // Descending widths: keep only candidates that save bytes over the next larger one.
   for (const width of [...WIDTHS].reverse()) {
-    if (width < minimumWidth || width >= largest.width || width > largest.width * .92 || budget < 12*1024) continue;
-    const result = await candidate(source, crop, width, quality, budget);
+    if (width >= original.width || width > original.width * .92 || budget < 12*1024) continue;
+    const result = await candidate(source, width, quality, budget);
     if (!result) continue;
     variants.unshift(retain(result));
     budget = result.image.bytes * (1-MIN_SAVINGS);
   }
-  return { ...largest, variants };
-}
-
-// Exact visible source rectangle, derived from the same layout JSON as
-// SongScene. A few source pixels of bleed prevent seams at fractional zoom.
-function visibleCrop(meta, layout) {
-  const { canvas, x, y, width, height, scaleX, scaleY, positionX, positionY } = layout;
-  const fullW = width*scaleX, fullH = height*scaleY;
-  const left = x + (width-fullW)*positionX, top = y + (height-fullH)*positionY;
-  const bleed = 4;
-  const x0 = Math.max(0, Math.floor((Math.max(0,x)-left)/fullW*meta.width)-bleed);
-  const y0 = Math.max(0, Math.floor((Math.max(0,y)-top)/fullH*meta.height)-bleed);
-  const x1 = Math.min(meta.width, Math.ceil((Math.min(canvas,x+width)-left)/fullW*meta.width)+bleed);
-  const y1 = Math.min(meta.height, Math.ceil((y+height-top)/fullH*meta.height)+bleed);
-  if (x1 <= x0 || y1 <= y0) fail('Invalid visible scene crop');
-  return { x:x0, y:y0, width:x1-x0, height:y1-y0, sourceWidth:meta.width, sourceHeight:meta.height };
+  return { ...original, variants };
 }
 
 async function writeAtomic(file, data) {
@@ -159,114 +133,111 @@ async function writeAtomic(file, data) {
 }
 
 async function report(manifest, directory) {
-  const rows = Object.entries(manifest.images).flatMap(([src,image]) => image.variants.map(v => ({ original:src, label:'Responsive', v })));
-  for (const entry of Object.values(manifest.songMobile)) {
-    const { image, original, crop } = entry;
-    rows.push(...[...image.variants,image].map(v => ({original,label:'Visible mobile scene',v,crop})));
-  }
-  const items = rows.map(({original,label,v,crop}) => {
+  const rows = Object.entries(manifest.images).flatMap(([src,image]) => image.variants.map(v => ({ original:src, v })));
+  const items = rows.map(({original,v}) => {
     const result = generated.get(v.src);
     const before = sourceInfo.get(original);
     const pct = Math.round((1-v.bytes/before.bytes.length)*100);
     const url = src => escapeHTML(pathToFileURL(local(src)).href);
     const orig = url(original), after = url(v.src);
-    const reference = crop ? `Crop ${crop.x},${crop.y} ${crop.width}x${crop.height} of ${crop.sourceWidth}x${crop.sourceHeight}; only off-canvas pixels removed.` : 'Full source, no crop.';
-    const originalPreview = crop ? `<div class="crop" style="aspect-ratio:${crop.width}/${crop.height}"><img loading="lazy" src="${orig}" style="position:absolute;max-width:none;width:${crop.sourceWidth/crop.width*100}%;height:${crop.sourceHeight/crop.height*100}%;left:${-crop.x/crop.width*100}%;top:${-crop.y/crop.height*100}%"></div>` : `<img loading="lazy" src="${orig}">`;
-    return `<section><h2>${escapeHTML(original)} — ${escapeHTML(label)}</h2><p>${reference} ${v.width}x${v.height} · ${kib(before.bytes.length)} → ${kib(v.bytes)} (−${pct}%) · Q${result.quality}, PSNR ${result.metrics.psnr}, SSIM ${result.metrics.ssim}</p><div class="pair"><figure><figcaption>Original · <a href="${orig}">full size</a></figcaption>${originalPreview}</figure><figure><figcaption>Generated · <a href="${after}">full size</a></figcaption><img loading="lazy" src="${after}"></figure></div></section>`;
+    const metrics = result ? `Q${result.quality}, PSNR ${result.metrics.psnr}, SSIM ${result.metrics.ssim}` : 'Reused: source and variant hashes verified';
+    return `<section><h2>${escapeHTML(original)}</h2><p>Full source, no crop. ${v.width}x${v.height} · ${kib(before.bytes.length)} → ${kib(v.bytes)} (−${pct}%) · ${metrics}</p><div class="pair"><figure><figcaption>Original · <a href="${orig}">full size</a></figcaption><img loading="lazy" src="${orig}"></figure><figure><figcaption>Generated · <a href="${after}">full size</a></figcaption><img loading="lazy" src="${after}"></figure></div></section>`;
   }).join('\n');
-  await fs.writeFile(path.join(directory,'comparison.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nevrida responsive artwork</title><style>body{font:16px/1.5 system-ui;background:#191919;color:#eee;margin:24px}a{color:#acf}h2{font-size:16px;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}img{display:block;width:100%;height:auto}.crop{position:relative;width:100%;overflow:hidden}section{border-top:1px solid #555;padding:16px 0}</style><h1>Nevrida responsive artwork</h1><p>Originals are unchanged. Compare the website itself at 360px and 1440px with multiple device pixel ratios before deployment. Cropped mobile scene files contain only the visible region plus bleed.</p>${items || '<p>No eligible variants.</p>'}</html>`);
+  await fs.writeFile(path.join(directory,'comparison.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nevrida responsive artwork</title><style>body{font:16px/1.5 system-ui;background:#191919;color:#eee;margin:24px}a{color:#acf}h2{font-size:16px;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}img{display:block;width:100%;height:auto}section{border-top:1px solid #555;padding:16px 0}</style><h1>Nevrida responsive artwork</h1><p>Originals are unchanged. Compare the website itself at 360px and 1440px with multiple device pixel ratios before deployment. Song backgrounds and Figma geometry are not processed.</p>${items || '<p>No eligible variants.</p>'}</html>`);
 }
 
-async function check(manifest, sources, layouts, artwork) {
-  if (manifest.version !== VERSION || !manifest.sourceHashes || !manifest.layoutHash || !manifest.images || !manifest.songMobile) fail('Generate responsive images first');
-  if (manifest.layoutHash !== sha(Buffer.from(JSON.stringify(layouts))) || manifest.artworkHash !== sha(Buffer.from(JSON.stringify(artwork)))) fail('Scene layout or mapping changed; regenerate responsive images');
-  if (Object.keys(manifest.sourceHashes).sort().join('\n') !== sources.join('\n')) fail('Artwork mapping changed; regenerate responsive images');
+const validQuality = q => Number.isInteger(q) && q >= 80 && q <= 100;
+const sameSources = record => record && Object.keys(record).sort().join('\n') === sources.join('\n');
+const variantName = /^[a-z0-9-]+-\d+w-[a-f0-9]{16}\.webp$/;
+
+// Validate cache entries before reuse; a missing/corrupt generated file is rebuilt.
+async function checkEntry(entry, source) {
+  const {src, meta, bytes} = source;
+  if (!entry || entry.src !== src || entry.width !== meta.width || entry.height !== meta.height || entry.bytes !== bytes.length || !Array.isArray(entry.variants)) fail(`Wrong source metadata: ${src}`);
+  let next = entry;
+  for (const v of [...entry.variants].reverse()) {
+    if (!v || !Number.isInteger(v.width) || !WIDTHS.includes(v.width) || v.width >= next.width || !Number.isInteger(v.height) || v.height <= 0 || !Number.isInteger(v.bytes) || v.bytes <= 0 || v.bytes > next.bytes * (1-MIN_SAVINGS)) fail(`Invalid variant metadata: ${src}`);
+    if (typeof v.src !== 'string' || !v.src.startsWith('/responsive/') || !variantName.test(v.src.slice('/responsive/'.length))) fail(`Unexpected generated path: ${v.src}`);
+    const file = local(v.src);
+    if (!(await fs.lstat(file)).isFile() || await fs.realpath(file) !== file) fail(`Not a regular local variant: ${v.src}`);
+    const b = await fs.readFile(file);
+    const expected = `/responsive/${path.basename(src, '.webp')}-${v.width}w-${sha(b).slice(0,16)}.webp`;
+    if (v.src !== expected || b.length !== v.bytes) fail(`Generated asset changed: ${v.src}`);
+    const m = await sharp(b).metadata();
+    if (m.format !== 'webp' || m.width !== v.width || m.height !== v.height || Math.abs(v.height - v.width * meta.height / meta.width) > 1) fail(`Wrong variant dimensions: ${v.src}`);
+    next = v;
+  }
+}
+
+async function check(manifest) {
+  if (manifest.version !== VERSION || !validQuality(manifest.quality) || !sameSources(manifest.sourceHashes) || !sameSources(manifest.images) || !manifest.songMobile || Object.keys(manifest.songMobile).length) fail('Generate responsive images first (current manifest format required)');
+  let count = 0;
   for (const src of sources) {
     const source = await getSource(src);
     if (manifest.sourceHashes[src] !== source.hash) fail(`Source changed: ${src}; regenerate responsive images`);
-    const entry = manifest.images[src];
-    if (!entry || entry.src !== src || entry.width !== source.meta.width || entry.height !== source.meta.height || entry.bytes !== source.bytes.length || !Array.isArray(entry.variants)) fail(`Wrong source metadata: ${src}`);
+    await checkEntry(manifest.images[src],source);
+    count += manifest.images[src].variants.length;
   }
-  for (const [slug,entry] of Object.entries(manifest.songMobile)) {
-    const scene = artwork[slug];
-    if (!scene || entry.original !== (scene.mobile ?? scene.desktop) || entry.layout !== (scene.crop ?? 'default')) fail(`Stale mobile scene: ${slug}`);
-    const source = await getSource(entry.original);
-    const expected = visibleCrop(source.meta,layouts[entry.layout].mobile);
-    if (JSON.stringify(expected) !== JSON.stringify(entry.crop) || entry.image.width !== expected.width || entry.image.height !== expected.height) fail(`Wrong mobile crop: ${slug}`);
-  }
-  const variants = [...Object.values(manifest.images).flatMap(image=>image.variants), ...Object.values(manifest.songMobile).flatMap(({image})=>[...image.variants,image])];
-  for (const v of variants) {
-    if (!/^\/responsive\/[a-z0-9-]+-\d+w-[a-f0-9]{16}\.webp$/.test(v.src)) fail(`Unexpected generated path: ${v.src}`);
-    const b = await fs.readFile(local(v.src));
-    if (!v.src.endsWith(`-${sha(b).slice(0,16)}.webp`) || b.length !== v.bytes) fail(`Generated asset changed: ${v.src}`);
-    const meta = await sharp(b).metadata();
-    if (meta.width !== v.width || meta.height !== v.height) fail(`Wrong variant dimensions: ${v.src}`);
-  }
-  console.log(`OK: ${sources.length} original sources, ${variants.length} responsive references; no stale images.`);
+  console.log(`OK: ${sources.length} original sources, ${count} responsive references; no stale images.`);
 }
 
 async function main() {
   if ((await readJSON(path.join(ROOT,'package.json'))).name !== 'nevrida-site') fail('Expected nevrida-site repository');
   const args = process.argv.slice(2);
-  if (args.includes('--help')) { console.log('Generate: npm run generate:responsive-images [-- --quality=90]\nVerify: npm run generate:responsive-images -- --check'); return; }
-  if (args.some(arg => arg !== '--check' && !/^--quality=\d+$/.test(arg))) fail('Unknown option. See --help.');
-  const quality = Number(args.find(a=>a.startsWith('--quality='))?.split('=')[1] ?? 90);
-  if (!Number.isInteger(quality) || quality < 80 || quality > 100) fail('Quality must be 80–100');
-  const artwork = await readJSON(path.join(ROOT,'src/data/artwork.generated.json'));
-  const layouts = await readJSON(path.join(ROOT,'src/data/song-scene-layout.json'));
-  const scenes = Object.entries(artwork).filter(([slug,scene])=>!slug.startsWith('_') && scene.desktop);
-  const sources = [...new Set([...scenes.flatMap(([,scene])=>[scene.desktop,scene.mobile].filter(Boolean)),...otherArt])].sort();
-  if (args.includes('--check')) return check(await readJSON(MANIFEST), sources, layouts, artwork);
-  const manifest = { version:VERSION, layoutHash:sha(Buffer.from(JSON.stringify(layouts))), artworkHash:sha(Buffer.from(JSON.stringify(artwork))), sourceHashes:{}, images:{}, songMobile:{} };
-  const minimumWidths = new Map();
-  for (const [,scene] of scenes) {
-    const layout = layouts[scene.crop ?? 'default'];
-    if (!layout) fail(`Unknown layout: ${scene.crop}`);
-    for (const [mode,src,viewport] of [['desktop',scene.desktop,900],['mobile',scene.mobile ?? scene.desktop,320]]) {
-      const source = await getSource(src);
-      const l = layout[mode];
-      const width = Math.max(l.width*l.scaleX,l.height*l.scaleY*source.meta.width/source.meta.height) / l.canvas * viewport;
-      minimumWidths.set(src, Math.min(minimumWidths.get(src) ?? Infinity, width*.75));
-    }
+  if (args.includes('--help')) { console.log('Generate changed/missing images: npm run generate:responsive-images [-- --quality=90]\nRebuild all: npm run generate:responsive-images -- --force\nVerify: npm run generate:responsive-images -- --check'); return; }
+  if (args.some(arg => !['--check','--force'].includes(arg) && !/^--quality=\d+$/.test(arg))) fail('Unknown option. See --help.');
+  if (args.includes('--check') && args.includes('--force')) fail('Use --check or --force, not both');
+  const qualityArg = args.find(a=>a.startsWith('--quality='));
+  const quality = Number(qualityArg?.split('=')[1] ?? 90);
+  if (!validQuality(quality)) fail('Quality must be 80–100');
+  if (args.includes('--check')) {
+    const manifest = await readJSON(MANIFEST);
+    if (qualityArg && manifest.quality !== quality) fail('Manifest quality differs from requested quality');
+    return check(manifest);
   }
+  await fs.mkdir(OUTPUT,{recursive:true});
+  if (await fs.realpath(OUTPUT) !== OUTPUT) fail('Generated output must be a local directory, not a symlink');
+  let previous;
+  try { previous = await readJSON(MANIFEST); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const canReuse = !args.includes('--force') && previous?.version === VERSION && previous.quality === quality;
+  // Keep the existing manifest contract for the reader; songMobile is empty
+  // because the old cropped song backgrounds are no longer rendered.
+  const manifest = { version:VERSION, quality, sourceHashes:{}, images:{}, songMobile:{} };
+  let reused = 0;
   for (const src of sources) {
     const source = await getSource(src);
     manifest.sourceHashes[src] = source.hash;
-    manifest.images[src] = await makeSet(source,quality,undefined,minimumWidths.get(src) ?? 0);
+    if (canReuse && previous.sourceHashes?.[src] === source.hash) {
+      try {
+        await checkEntry(previous.images?.[src],source);
+        manifest.images[src] = previous.images[src];
+        reused++;
+        console.log(`REUSE ${src}: ${manifest.images[src].variants.length} smaller variant(s)`);
+        continue;
+      } catch (error) { console.log(`REBUILD ${src}: ${error.message}`); }
+    }
+    manifest.images[src] = await makeSet(source,quality);
     const {width,height,variants} = manifest.images[src];
     console.log(`${variants.length ? 'READY' : 'KEEP '} ${src}: ${width}x${height}, ${variants.length} smaller variant(s)`);
   }
-  for (const [slug,scene] of scenes) {
-    const original = scene.mobile ?? scene.desktop;
-    const layout = scene.crop ?? 'default';
-    if (!layouts[layout]) fail(`Unknown layout: ${layout}`);
-    const source = await getSource(original);
-    const crop = visibleCrop(source.meta,layouts[layout].mobile);
-    const image = await makeSet(source,quality,crop);
-    if (!image) { console.log(`KEEP  mobile ${slug}: full scene retained`); continue; }
-    manifest.songMobile[slug] = { original,layout,crop,image };
-    console.log(`READY mobile ${slug}: ${crop.sourceWidth}x${crop.sourceHeight} -> visible ${crop.width}x${crop.height}, ${kib(source.bytes.length)} -> ${kib(image.bytes)}`);
-  }
-  // Write immutable, content-addressed variants before the manifest. Old
-  // variants remain valid until the new manifest is committed; never delete
-  // anything outside this script's own generated-file naming convention.
-  await fs.mkdir(OUTPUT,{recursive:true});
-  if (await fs.realpath(OUTPUT) !== OUTPUT) fail('Generated output must be a local directory, not a symlink');
+  // Write and verify new variants before publishing the manifest; only remove
+  // obsolete files owned by this generator, never source artwork.
   for (const [src,result] of generated) {
     const file = local(src);
     try { if (sha(await fs.readFile(file)) === sha(result.bytes)) continue; }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     await writeAtomic(file,result.bytes);
   }
-  // Verify new files and source hashes before publishing references.
-  await check(manifest,sources,layouts,artwork);
+  await check(manifest);
   await writeAtomic(MANIFEST,JSON.stringify(manifest,null,2)+'\n');
+  const keep = new Set(Object.values(manifest.images).flatMap(image=>image.variants.map(v=>v.src)));
   for (const entry of await fs.readdir(OUTPUT,{withFileTypes:true})) {
-    if (entry.isFile() && /^[a-z0-9-]+-\d+w-[a-f0-9]{16}\.webp$/.test(entry.name) && !generated.has(`/responsive/${entry.name}`)) await fs.unlink(path.join(OUTPUT,entry.name));
+    if (entry.isFile() && variantName.test(entry.name) && !keep.has(`/responsive/${entry.name}`)) await fs.unlink(path.join(OUTPUT,entry.name));
   }
   const directory = await fs.mkdtemp(path.join(path.dirname(ROOT),'nevrida-responsive-review-'));
   await report(manifest,directory);
-  console.log(`\nGenerated ${generated.size} variants; original assets unchanged.`);
+  console.log(`\nProcessed ${sources.length-reused} source(s), reused ${reused}; generated ${generated.size} variants. Original assets unchanged.`);
   console.log(`Review: ${path.join(directory,'comparison.html')}`);
   console.log('Next: npm run generate:responsive-images -- --check; npm run verify; inspect mobile and desktop. Commit src/data/responsive-images.generated.json and public/responsive/.');
 }
